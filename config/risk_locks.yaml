@@ -1,0 +1,69 @@
+# AI가 절대 수정할 수 없는 하드코딩 리스크 헌법 (Hard Locks)
+# 주간 자가 복기(lessons.json)는 전술 선호도만 조정하며, 아래 수치는 코드 레벨에서 강제됩니다.
+
+hard_locks:
+  allow_margin: false                    # 미수·신용 절대 금지 (현금 < 0 주문 원천 거부)
+  min_cash_buffer_ratio: 0.03            # 최소 순수 현금 예비비 3% 유지 (슬리피지/수수료 안전마진)
+  max_single_etf_weight: 0.35            # 일반 단일 ETF 최대 35% (S&P500 코어/파킹 제외, 개별 설정과 min 적용)
+  max_single_leveraged_weight: 0.25      # 단일 레버리지 ETF 최대 25%
+  max_total_leveraged_weight: 0.35       # 레버리지 ETF 총합 절대 상한 35% (국면·글라이드패스에 따라 더 낮아짐)
+  max_inverse_weight: 0.15               # 인버스 ETF 최대 15% (RISK_OFF 국면에서만 허용)
+  max_kr_sector_total_weight: 0.30       # 한국 수출 섹터 + 국장 레버리지 합산 최대 30% (파킹·고배당 제외)
+  min_trade_amount_krw: 500000           # 50만 원 미만 자잘한 매매 차단 (과잉 매매 방지)
+  max_daily_turnover_ratio: 0.45         # 하루 최대 회전율 45% (긴급 손절·서킷브레이커 제외)
+  min_evidence_count_for_buy: 2          # 신규 매수 시 확인된 팩트(URL+수치) 최소 2개 필수
+  min_confidence_for_buy: 0.62           # AI 확신도 0.62 미만이면 신규 매수 거부
+
+stop_loss:
+  standard_etf_stop_pct: -0.075          # 일반 ETF 매수가 대비 -7.5% 하드 손절
+  leveraged_etf_stop_pct: -0.10          # 2x 레버리지 ETF 매수가 대비 -10.0% 하드 손절
+  trailing_stop_activate_pct: 0.12       # +12% 이상 수익 구간 진입 시 트레일링 스탑 활성화
+  trailing_stop_drawdown_pct: -0.06      # 고점 대비 -6% 하락 시 이익 실현 청산
+  leveraged_trailing_drawdown_pct: -0.08 # 레버리지 고점 대비 -8% 하락 시 이익 실현
+
+circuit_breaker:
+  mdd_warning_pct: -0.08                 # 포트폴리오 고점 대비 -8%: 레버리지 상한 절반 축소
+  mdd_lockdown_pct: -0.13                # 고점 대비 -13%: 레버리지 0% 강제 + 신규 위험자산 매수 5거래일 정지
+  mdd_emergency_pct: -0.18               # 고점 대비 -18%: 위험자산 50% 강제 감축 → CD금리 파킹 이동
+
+# 4대 시장 국면별 허용 한도
+regime_limits:
+  RISK_ON:
+    max_equity_risk_weight: 0.95
+    max_leveraged_weight: 0.35
+    allow_inverse: false
+    min_defensive_weight: 0.05           # 현금 + CD파킹 + 국채 + 금
+  ROTATION:
+    max_equity_risk_weight: 0.78
+    max_leveraged_weight: 0.15
+    allow_inverse: false
+    min_defensive_weight: 0.22
+  COMMODITY:
+    max_equity_risk_weight: 0.75
+    max_leveraged_weight: 0.15
+    allow_inverse: false
+    min_defensive_weight: 0.25           # 원자재/금 포함 방어
+  RISK_OFF:
+    max_equity_risk_weight: 0.35
+    max_leveraged_weight: 0.00
+    allow_inverse: true
+    min_defensive_weight: 0.65           # CD금리 파킹 + 금 + 미 국채 중심 방어
+
+# 16개월 시계열 글라이드패스 (집 매수 만기 다가올수록 변동성 축소)
+glide_path:
+  # month_index: 1 ~ 16
+  - from_month: 1
+    to_month: 12
+    leveraged_cap_multiplier: 1.0
+    equity_cap_multiplier: 1.0
+    label: "공격·수익 추구기 (1-12개월차)"
+  - from_month: 13
+    to_month: 14
+    leveraged_cap_multiplier: 0.5
+    equity_cap_multiplier: 0.85
+    label: "수익 보전 전환기 (13-14개월차)"
+  - from_month: 15
+    to_month: 16
+    leveraged_cap_multiplier: 0.0
+    equity_cap_multiplier: 0.60
+    label: "만기 원금 방어기 (15-16개월차)"

@@ -1,0 +1,22 @@
+{
+  "exists": false,
+  "source": "none",
+  "current": {
+    "updated_at": null,
+    "summary": null,
+    "working_signals": [],
+    "failing_signals": [],
+    "tactical_adjustments": [],
+    "sector_bias": {}
+  },
+  "sector_labels": {
+    "macro_us": "거시경제 · 금리 · 유동성",
+    "bigtech_ai": "미국 빅테크 · AI CAPEX · 클라우드",
+    "semiconductor": "반도체 · D램/낸드 가격 · HBM · 수출",
+    "shipbuilding": "조선 · 신조선가 · 해운 운임 · 수주",
+    "power_energy": "AI 전력기기 · 전력망 · 변압기 · 원전",
+    "commodities": "원자재 · 원유 · 구리 · 금 · 천연가스",
+    "defense_geopolitics": "방산 · 지정학 · 국방예산 · 수출 수주"
+  },
+  "history": []
+}

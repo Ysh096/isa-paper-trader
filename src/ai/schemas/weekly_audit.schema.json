@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "required": ["summary", "working_signals", "failing_signals", "tactical_adjustments", "sector_bias"],
+  "properties": {
+    "summary": {
+      "type": "string",
+      "description": "이번 주 포트폴리오 성과·벤치마크 대비 알파·매매 복기 요약 (한국어 3-5문장)"
+    },
+    "working_signals": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "최근 실제로 잘 작동한 시그널/섹터/전술 (최대 5개)"
+    },
+    "failing_signals": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "최근 손실·휩소를 유발한 시그널/전술 (최대 5개)"
+    },
+    "tactical_adjustments": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "다음 주 판단에 반영할 구체적 전술 보정 (하드 리스크 락 변경 금지, 최대 5개)"
+    },
+    "sector_bias": {
+      "type": "object",
+      "description": "섹터별 전술 가중 선호도 (-1.0 회피 ~ +1.0 우대)",
+      "additionalProperties": { "type": "number" }
+    }
+  }
+}

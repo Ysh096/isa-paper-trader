@@ -1,0 +1,274 @@
+{
+  "generated_at": "2026-12-25T16:38:35+00:00",
+  "has_data": false,
+  "next_run_at": "2026-12-28T15:45:00+09:00",
+  "next_run_display": "12/28(월) 15:45 KST",
+  "next_run": {
+    "at": "2026-12-28T15:45:00+09:00",
+    "display": "12/28(월) 15:45 KST",
+    "date": "2026-12-28",
+    "is_today": false
+  },
+  "today": {
+    "status": "waiting",
+    "run_date": null,
+    "is_today": false,
+    "run": null,
+    "regime": null,
+    "llm_provider": null,
+    "has_decision": false,
+    "market_diagnosis": null,
+    "approved_actions": [],
+    "approved_actions_count": 0,
+    "rejected_actions_count": 0,
+    "trades": [],
+    "trades_count": 0
+  },
+  "account": {
+    "initialized": true,
+    "account_type": "KR_ISA_BROKERAGE",
+    "currency": "KRW",
+    "initial_capital": 30000000.0,
+    "cash": 30000000.0,
+    "peak_nav": 30000000.0,
+    "lockdown_until": null,
+    "start_date": "2026-12-28",
+    "end_date": "2028-04-28",
+    "realized_pnl_total": 0.0,
+    "total_commission": 0.0,
+    "updated_at": "2026-12-25T16:10:49+00:00",
+    "isa_tax_free_limit_krw": 2000000,
+    "isa_excess_tax_rate": 0.099
+  },
+  "kpi": {
+    "cash": 30000000.0,
+    "holdings_value": 0.0,
+    "total_nav": 30000000.0,
+    "after_tax_nav": 30000000.0,
+    "estimated_isa_tax": 0.0,
+    "unrealized_pnl": 0.0,
+    "peak_nav": 30000000.0,
+    "mdd_pct": 0.0,
+    "cumulative_return_pct": 0.0,
+    "benchmark_nav": 30000000.0,
+    "benchmark_return_pct": 0.0,
+    "alpha_pct": 0.0,
+    "leveraged_weight": 0.0,
+    "defensive_weight": 1.0,
+    "kr_sector_weight": 0.0,
+    "daily_return_pct": 0.0,
+    "source": "live",
+    "as_of": null,
+    "total_pnl": 0.0
+  },
+  "latest_nav": null,
+  "latest_regime": null,
+  "latest_diagnosis": null,
+  "positions": [],
+  "allocation": {
+    "leveraged": {
+      "value": 0.0,
+      "weight": 0.0
+    },
+    "defensive": {
+      "value": 0.0,
+      "weight": 0.0
+    },
+    "kr_sector": {
+      "value": 0.0,
+      "weight": 0.0
+    },
+    "core": {
+      "value": 0.0,
+      "weight": 0.0
+    },
+    "cash": {
+      "value": 30000000.0,
+      "weight": 1.0
+    }
+  },
+  "limits": {
+    "max_leveraged_weight": 0.35,
+    "max_equity_weight": null,
+    "min_defensive_weight": null,
+    "max_kr_sector_total_weight": 0.3,
+    "min_cash_buffer_ratio": 0.03
+  },
+  "active_theses_count": 0,
+  "counts": {
+    "trades_total": 0,
+    "runs_total": 0,
+    "nav_days": 0
+  },
+  "latest_run": null,
+  "benchmark": {
+    "name": "ISA 헌법 벤치마크 (S&P500 70% + PLUS 고배당주 30%)",
+    "weights": [
+      {
+        "ticker": "360750.KS",
+        "name": "TIGER 미국S&P500",
+        "weight": 0.7
+      },
+      {
+        "ticker": "161510.KS",
+        "name": "PLUS 고배당주",
+        "weight": 0.3
+      }
+    ]
+  },
+  "glide_path": {
+    "today": "2026-12-26",
+    "start_date": "2026-12-28",
+    "end_date": "2028-04-28",
+    "horizon_months": 16,
+    "status": "pre_start",
+    "current_month": 0,
+    "progress_pct": 0.0,
+    "elapsed_days": 0,
+    "total_days": 487,
+    "days_remaining": 489,
+    "days_to_start": 2,
+    "current_phase": {
+      "from_month": 1,
+      "to_month": 12,
+      "label": "공격·수익 추구기 (1-12개월차)",
+      "leveraged_cap_multiplier": 1.0,
+      "equity_cap_multiplier": 1.0
+    },
+    "phases": [
+      {
+        "from_month": 1,
+        "to_month": 12,
+        "label": "공격·수익 추구기 (1-12개월차)",
+        "leveraged_cap_multiplier": 1.0,
+        "equity_cap_multiplier": 1.0
+      },
+      {
+        "from_month": 13,
+        "to_month": 14,
+        "label": "수익 보전 전환기 (13-14개월차)",
+        "leveraged_cap_multiplier": 0.5,
+        "equity_cap_multiplier": 0.85
+      },
+      {
+        "from_month": 15,
+        "to_month": 16,
+        "label": "만기 원금 방어기 (15-16개월차)",
+        "leveraged_cap_multiplier": 0.0,
+        "equity_cap_multiplier": 0.6
+      }
+    ],
+    "regime_glide_month": null,
+    "regime_glide_label": null
+  },
+  "universe": {
+    "360750.KS": {
+      "name": "TIGER 미국S&P500",
+      "category": "US_CORE",
+      "leverage": 1.0,
+      "is_inverse": false
+    },
+    "133690.KS": {
+      "name": "TIGER 미국나스닥100",
+      "category": "US_GROWTH",
+      "leverage": 1.0,
+      "is_inverse": false
+    },
+    "381170.KS": {
+      "name": "TIGER 미국테크TOP10 INDXX",
+      "category": "US_BIGTECH",
+      "leverage": 1.0,
+      "is_inverse": false
+    },
+    "381180.KS": {
+      "name": "TIGER 미국필라델피아반도체나스닥",
+      "category": "US_SEMI",
+      "leverage": 1.0,
+      "is_inverse": false
+    },
+    "418660.KS": {
+      "name": "TIGER 미국나스닥100레버리지(합성)",
+      "category": "US_LEVERAGED",
+      "leverage": 2.0,
+      "is_inverse": false
+    },
+    "487230.KS": {
+      "name": "KODEX 미국AI전력핵심인프라",
+      "category": "US_AI_POWER",
+      "leverage": 1.0,
+      "is_inverse": false
+    },
+    "411060.KS": {
+      "name": "ACE KRX금현물",
+      "category": "COMMODITY_GOLD",
+      "leverage": 1.0,
+      "is_inverse": false
+    },
+    "261220.KS": {
+      "name": "KODEX WTI원유선물(H)",
+      "category": "COMMODITY_OIL",
+      "leverage": 1.0,
+      "is_inverse": false
+    },
+    "160580.KS": {
+      "name": "TIGER 구리실물",
+      "category": "COMMODITY_COPPER",
+      "leverage": 1.0,
+      "is_inverse": false
+    },
+    "453850.KS": {
+      "name": "ACE 미국30년국채액티브(H)",
+      "category": "US_BOND",
+      "leverage": 1.0,
+      "is_inverse": false
+    },
+    "459580.KS": {
+      "name": "KODEX CD금리액티브(합성)",
+      "category": "CASH_PARKING",
+      "leverage": 1.0,
+      "is_inverse": false
+    },
+    "161510.KS": {
+      "name": "PLUS 고배당주",
+      "category": "KR_DIVIDEND",
+      "leverage": 1.0,
+      "is_inverse": false
+    },
+    "091160.KS": {
+      "name": "KODEX 반도체",
+      "category": "KR_SECTOR",
+      "leverage": 1.0,
+      "is_inverse": false
+    },
+    "466920.KS": {
+      "name": "SOL 조선TOP3플러스",
+      "category": "KR_SECTOR",
+      "leverage": 1.0,
+      "is_inverse": false
+    },
+    "449450.KS": {
+      "name": "PLUS K방산",
+      "category": "KR_SECTOR",
+      "leverage": 1.0,
+      "is_inverse": false
+    },
+    "487240.KS": {
+      "name": "KODEX AI전력핵심설비",
+      "category": "KR_SECTOR",
+      "leverage": 1.0,
+      "is_inverse": false
+    },
+    "122630.KS": {
+      "name": "KODEX 레버리지",
+      "category": "KR_LEVERAGED",
+      "leverage": 2.0,
+      "is_inverse": false
+    },
+    "252670.KS": {
+      "name": "KODEX 200선물인버스2X",
+      "category": "KR_INVERSE",
+      "leverage": 2.0,
+      "is_inverse": true
+    }
+  }
+}

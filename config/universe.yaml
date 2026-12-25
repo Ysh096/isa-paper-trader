@@ -1,0 +1,254 @@
+# KRX 상장 ETF 유니버스 (중개형 ISA 100% 호환 · 한국 개별주 제외)
+# 메인 엔진(70-80%): 미국 지수/빅테크/반도체/글로벌 원자재/금/미 국채/파킹
+# 전술 위성(0-25%): 근본 업황이 숫자로 확인될 때만 선별 진입하는 한국 수출 주도 섹터
+account:
+  type: "KR_ISA_BROKERAGE"
+  currency: "KRW"
+  initial_capital_krw: 30000000
+  horizon_months: 16
+  start_date: "2026-12-28"
+  end_date: "2028-04-28"
+  commission_rate: 0.00005       # 중개형 ISA 우대 위탁수수료 (0.005%)
+  slippage_rate: 0.0008          # 보수적 체결 슬리피지 (0.08%)
+  etf_sell_tax_rate: 0.0         # ETF 증권거래세 면제
+  isa_tax_free_limit_krw: 2000000 # 일반형 ISA 비과세 200만 원
+  isa_excess_tax_rate: 0.099     # 초과분 9.9% 분리과세 (손익통산)
+
+benchmark:
+  name: "ISA 헌법 벤치마크 (S&P500 70% + PLUS 고배당주 30%)"
+  weights:
+    "360750.KS": 0.70
+    "161510.KS": 0.30
+
+etfs:
+  # ── 1. 미국 지수 · 빅테크 · 반도체 (메인 엔진) ──
+  - ticker: "360750.KS"
+    code: "360750"
+    name: "TIGER 미국S&P500"
+    region: "US"
+    category: "US_CORE"
+    theme: "us_broad"
+    leverage: 1.0
+    is_inverse: false
+    max_weight: 0.45
+    fundamentals: ["macro_us", "bigtech_ai"]
+
+  - ticker: "133690.KS"
+    code: "133690"
+    name: "TIGER 미국나스닥100"
+    region: "US"
+    category: "US_GROWTH"
+    theme: "us_tech"
+    leverage: 1.0
+    is_inverse: false
+    max_weight: 0.35
+    fundamentals: ["macro_us", "bigtech_ai"]
+
+  - ticker: "381170.KS"
+    code: "381170"
+    name: "TIGER 미국테크TOP10 INDXX"
+    region: "US"
+    category: "US_BIGTECH"
+    theme: "bigtech"
+    leverage: 1.0
+    is_inverse: false
+    max_weight: 0.30
+    fundamentals: ["bigtech_ai", "macro_us"]
+
+  - ticker: "381180.KS"
+    code: "381180"
+    name: "TIGER 미국필라델피아반도체나스닥"
+    region: "US"
+    category: "US_SEMI"
+    theme: "semiconductor"
+    leverage: 1.0
+    is_inverse: false
+    max_weight: 0.30
+    fundamentals: ["semiconductor", "bigtech_ai"]
+
+  - ticker: "418660.KS"
+    code: "418660"
+    name: "TIGER 미국나스닥100레버리지(합성)"
+    region: "US"
+    category: "US_LEVERAGED"
+    theme: "us_tech_2x"
+    leverage: 2.0
+    is_inverse: false
+    max_weight: 0.25
+    fundamentals: ["macro_us", "bigtech_ai", "semiconductor"]
+
+  - ticker: "487230.KS"
+    code: "487230"
+    name: "KODEX 미국AI전력핵심인프라"
+    region: "US"
+    category: "US_AI_POWER"
+    theme: "ai_power"
+    leverage: 1.0
+    is_inverse: false
+    max_weight: 0.25
+    fundamentals: ["power_energy", "bigtech_ai"]
+
+  # ── 2. 원자재 · 귀금속 · 채권 · 현금 파킹 ──
+  - ticker: "411060.KS"
+    code: "411060"
+    name: "ACE KRX금현물"
+    region: "GLOBAL"
+    category: "COMMODITY_GOLD"
+    theme: "gold"
+    leverage: 1.0
+    is_inverse: false
+    max_weight: 0.30
+    fundamentals: ["commodities", "macro_us"]
+
+  - ticker: "261220.KS"
+    code: "261220"
+    name: "KODEX WTI원유선물(H)"
+    region: "GLOBAL"
+    category: "COMMODITY_OIL"
+    theme: "oil"
+    leverage: 1.0
+    is_inverse: false
+    max_weight: 0.20
+    fundamentals: ["commodities", "defense_geopolitics"]
+
+  - ticker: "160580.KS"
+    code: "160580"
+    name: "TIGER 구리실물"
+    region: "GLOBAL"
+    category: "COMMODITY_COPPER"
+    theme: "copper"
+    leverage: 1.0
+    is_inverse: false
+    max_weight: 0.20
+    fundamentals: ["commodities", "power_energy"]
+
+  - ticker: "453850.KS"
+    code: "453850"
+    name: "ACE 미국30년국채액티브(H)"
+    region: "US"
+    category: "US_BOND"
+    theme: "us_treasury"
+    leverage: 1.0
+    is_inverse: false
+    max_weight: 0.35
+    fundamentals: ["macro_us"]
+
+  - ticker: "459580.KS"
+    code: "459580"
+    name: "KODEX CD금리액티브(합성)"
+    region: "KR"
+    category: "CASH_PARKING"
+    theme: "cash_parking"
+    leverage: 1.0
+    is_inverse: false
+    max_weight: 0.85
+    fundamentals: ["macro_us"]
+
+  - ticker: "161510.KS"
+    code: "161510"
+    name: "PLUS 고배당주"
+    region: "KR"
+    category: "KR_DIVIDEND"
+    theme: "dividend"
+    leverage: 1.0
+    is_inverse: false
+    max_weight: 0.30
+    fundamentals: ["macro_us"]
+
+  # ── 3. 한국 핵심 수출·주도 섹터 (근본 업황 확인 시 선별 진입, 합산 상한 25-30%) ──
+  - ticker: "091160.KS"
+    code: "091160"
+    name: "KODEX 반도체"
+    region: "KR"
+    category: "KR_SECTOR"
+    theme: "kr_semiconductor"
+    leverage: 1.0
+    is_inverse: false
+    max_weight: 0.20
+    fundamentals: ["semiconductor"]
+
+  - ticker: "466920.KS"
+    code: "466920"
+    name: "SOL 조선TOP3플러스"
+    region: "KR"
+    category: "KR_SECTOR"
+    theme: "shipbuilding"
+    leverage: 1.0
+    is_inverse: false
+    max_weight: 0.20
+    fundamentals: ["shipbuilding"]
+
+  - ticker: "449450.KS"
+    code: "449450"
+    name: "PLUS K방산"
+    region: "KR"
+    category: "KR_SECTOR"
+    theme: "defense"
+    leverage: 1.0
+    is_inverse: false
+    max_weight: 0.20
+    fundamentals: ["defense_geopolitics"]
+
+  - ticker: "487240.KS"
+    code: "487240"
+    name: "KODEX AI전력핵심설비"
+    region: "KR"
+    category: "KR_SECTOR"
+    theme: "kr_power"
+    leverage: 1.0
+    is_inverse: false
+    max_weight: 0.20
+    fundamentals: ["power_energy", "bigtech_ai"]
+
+  - ticker: "122630.KS"
+    code: "122630"
+    name: "KODEX 레버리지"
+    region: "KR"
+    category: "KR_LEVERAGED"
+    theme: "kr_kospi_2x"
+    leverage: 2.0
+    is_inverse: false
+    max_weight: 0.15
+    fundamentals: ["semiconductor", "macro_us"]
+
+  - ticker: "252670.KS"
+    code: "252670"
+    name: "KODEX 200선물인버스2X"
+    region: "KR"
+    category: "KR_INVERSE"
+    theme: "hedge_inverse"
+    leverage: 2.0
+    is_inverse: true
+    max_weight: 0.15
+    fundamentals: ["macro_us"]
+
+# 글로벌 매크로 & 업황 프록시 심볼 (yfinance 수집용)
+macro_symbols:
+  SP500: "^GSPC"
+  NASDAQ100: "^NDX"
+  SOX: "^SOX"
+  VIX: "^VIX"
+  DXY: "DX-Y.NYB"
+  US10Y: "^TNX"
+  US2Y: "^IRX"
+  USDKRW: "KRW=X"
+  KOSPI: "^KS11"
+  WTI: "CL=F"
+  BRENT: "BZ=F"
+  COPPER: "HG=F"
+  GOLD: "GC=F"
+  NATGAS: "NG=F"
+  NVDA: "NVDA"
+  MSFT: "MSFT"
+  AAPL: "AAPL"
+  AMZN: "AMZN"
+  GOOGL: "GOOGL"
+  META: "META"
+  TSLA: "TSLA"
+  MU: "MU"
+  TSM: "TSM"
+  SMH: "SMH"
+  XLE: "XLE"
+  ITA: "ITA"
+  GRID: "GRID"
+  BDRY: "BDRY"

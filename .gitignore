@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/trader.db
+data/trader.db-shm
+data/trader.db-wal
+data/raw_cache/
+logs/*.log
+reports/daily/
+reports/weekly/
+.DS_Store

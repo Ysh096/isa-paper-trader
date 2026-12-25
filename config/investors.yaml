@@ -1,0 +1,100 @@
+# 유명 투자자 · 매크로 전략가 · 테크 리더 트래킹 목록
+# X(트위터) API 유료/차단 제약을 우회하기 위해 공개 뉴스/RSS/인터뷰/13F/검색 피드를 기본 수집하고,
+# 환경변수 X_BEARER_TOKEN 또는 X_RAPIDAPI_KEY 설정 시 공식/서드파티 X 피드도 자동 병합한다.
+
+investors:
+  - id: "druckenmiller"
+    name: "Stanley Druckenmiller"
+    role: "매크로 전설 · Duquesne Family Office"
+    weight: 1.0
+    focus: ["macro_us", "bigtech_ai", "commodities"]
+    queries:
+      - "Stanley Druckenmiller stock market Fed bonds AI"
+      - "Duquesne Family Office 13F portfolio"
+
+  - id: "howard_marks"
+    name: "Howard Marks"
+    role: "Oaktree Capital · 시장 사이클·신용 리스크 대가"
+    weight: 0.95
+    focus: ["macro_us"]
+    rss_urls:
+      - "https://www.oaktreecapital.com/insights/memos/rss"
+    queries:
+      - "\"Howard Marks\" market OR credit OR memo"
+
+  - id: "ray_dalio"
+    name: "Ray Dalio"
+    role: "Bridgewater 창립자 · 부채·금리·금·지정학 사이클"
+    weight: 0.90
+    focus: ["macro_us", "commodities", "defense_geopolitics"]
+    queries:
+      - "\"Ray Dalio\" market OR gold OR debt OR Fed"
+
+  - id: "buffett_berkshire"
+    name: "Warren Buffett / Berkshire Hathaway"
+    role: "버크셔 해서웨이 · 현금 비중 · 밸류에이션 신호"
+    weight: 0.90
+    focus: ["macro_us", "commodities"]
+    queries:
+      - "Berkshire Hathaway Warren Buffett cash pile buy sell 13F"
+
+  - id: "bill_ackman"
+    name: "Bill Ackman"
+    role: "Pershing Square · 매크로·금리·대형주"
+    weight: 0.80
+    focus: ["macro_us", "bigtech_ai"]
+    x_handle: "BillAckman"
+    queries:
+      - "\"Bill Ackman\" stocks OR Fed OR market"
+
+  - id: "michael_burry"
+    name: "Michael Burry"
+    role: "Scion Asset Management · 역발상·버블 경고"
+    weight: 0.75
+    focus: ["macro_us", "semiconductor", "bigtech_ai"]
+    queries:
+      - "\"Michael Burry\" stocks OR market OR 13F"
+
+  - id: "cathie_wood"
+    name: "Cathie Wood"
+    role: "ARK Invest · AI/혁신주 심리 지표"
+    weight: 0.65
+    focus: ["bigtech_ai"]
+    x_handle: "CathieDWood"
+    queries:
+      - "Cathie Wood ARK Invest buy sell AI Nvidia Tesla"
+
+  - id: "jensen_huang"
+    name: "Jensen Huang"
+    role: "NVIDIA CEO · AI 인프라·GPU/HBM 수요 최전선"
+    weight: 0.95
+    focus: ["semiconductor", "bigtech_ai", "power_energy"]
+    queries:
+      - "Jensen Huang Nvidia AI demand Blackwell Rubin data center"
+
+  - id: "elon_musk"
+    name: "Elon Musk"
+    role: "Tesla/xAI · AI 데이터센터 전력·로봇·시장 심리"
+    weight: 0.75
+    focus: ["bigtech_ai", "power_energy"]
+    x_handle: "elonmusk"
+    queries:
+      - "Elon Musk xAI Tesla AI power electricity chip"
+
+  - id: "tom_lee"
+    name: "Tom Lee"
+    role: "Fundstrat · 월가 모멘텀·리테일/기관 수급"
+    weight: 0.70
+    focus: ["macro_us", "bigtech_ai"]
+    x_handle: "fundstrat"
+    queries:
+      - "Tom Lee Fundstrat S&P 500 market outlook rally"
+
+  - id: "jeffrey_gundlach"
+    name: "Jeffrey Gundlach"
+    role: "DoubleLine · 채권왕 · 금리/경기침체 시그널"
+    weight: 0.85
+    focus: ["macro_us", "commodities"]
+    x_handle: "TruthGundlach"
+    queries:
+      - "\"Jeffrey Gundlach\" bonds OR Fed OR gold"

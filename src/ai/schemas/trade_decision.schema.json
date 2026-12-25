@@ -1,0 +1,65 @@
+{
+  "type": "object",
+  "required": ["market_diagnosis", "thesis_reviews", "actions", "watch_list"],
+  "properties": {
+    "market_diagnosis": {
+      "type": "string",
+      "description": "오늘 시장의 핵심 원인(거시·업황·주도주·유명 투자자)과 현재 레짐에서의 전략 방향 (한국어 3-5문장)"
+    },
+    "thesis_reviews": {
+      "type": "array",
+      "description": "현재 보유 중인 포지션별 매수 근거(Thesis) 유지/훼손 점검",
+      "items": {
+        "type": "object",
+        "required": ["ticker", "status", "comment"],
+        "properties": {
+          "ticker": { "type": "string" },
+          "status": { "type": "string", "enum": ["intact", "weakening", "broken"] },
+          "comment": { "type": "string" }
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "description": "매수/매도 실행 주문 목록 (관망이면 빈 배열). 반드시 제공된 evidence_ids(DB 팩트 ID)를 인용해야 함.",
+      "items": {
+        "type": "object",
+        "required": ["ticker", "side", "target_weight", "reason", "thesis_summary", "invalidation_condition", "evidence_ids", "confidence"],
+        "properties": {
+          "ticker": { "type": "string" },
+          "side": { "type": "string", "enum": ["BUY", "SELL"] },
+          "target_weight": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 0.85,
+            "description": "거래 후 해당 종목의 목표 포트폴리오 비중 (0.0이면 전량 매도)"
+          },
+          "reason": { "type": "string" },
+          "thesis_summary": { "type": "string" },
+          "invalidation_condition": { "type": "string" },
+          "evidence_ids": {
+            "type": "array",
+            "items": { "type": "integer" }
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        }
+      }
+    },
+    "watch_list": {
+      "type": "array",
+      "description": "아직 진입하지 않았으나 관심·주도주로 추적 중인 종목과 진입 조건",
+      "items": {
+        "type": "object",
+        "required": ["ticker", "trigger_condition"],
+        "properties": {
+          "ticker": { "type": "string" },
+          "trigger_condition": { "type": "string" }
+        }
+      }
+    }
+  }
+}
