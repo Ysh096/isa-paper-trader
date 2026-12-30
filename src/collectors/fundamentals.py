@@ -93,7 +93,8 @@ def fetch_fred_macro_facts() -> list[dict[str, Any]]:
     for sid, label, desc in series:
         url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
         try:
-            resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=10)
+            # FRED는 브라우저를 위장한 User-Agent 요청을 응답 없이 타임아웃시키므로 requests 기본 UA를 사용한다.
+            resp = requests.get(url, timeout=10)
             if resp.status_code != 200:
                 continue
             rows = [r.split(",") for r in resp.text.strip().splitlines()[1:] if "," in r and "." not in r.split(",")[1] or ("," in r and r.split(",")[1] not in ("", "."))]

@@ -11,3 +11,4 @@ logs/*.log
 reports/daily/
 reports/weekly/
 .DS_Store
+data/backups/
