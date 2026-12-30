@@ -1,0 +1,187 @@
+{
+  "date": "2026-12-28",
+  "available_dates": [
+    "2026-12-30",
+    "2026-12-29",
+    "2026-12-28"
+  ],
+  "count": 6,
+  "items": [
+    {
+      "id": 1,
+      "run_date": "2026-12-28",
+      "investor_id": "druckenmiller",
+      "investor_name": "Stanley Druckenmiller",
+      "stance": "cautious",
+      "summary": "2026년 AI 주가 하락 전 AMD와 알파벳(Alphabet) 지분을 전량 매도하고 'I’m Not Playing'이라며 AI 기술주 과열에 신중한 태도를 표명함",
+      "source_title": "Stanley Druckenmiller Bought $6 Billion of Tech Stocks in March 2000 and Lost $3 Billion in 6 Weeks. In 2026, He Sold Out of AMD and Alphabet Before AI Stocks Fell and Says ‘I’m Not Playing’ - Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOXJNN011bVduMDlmR29VNEJGOTBDNnduaUVmSWpVQl9kd2drTnl5QkVJWnBwS3Z5Ni1RME5mQU5PX09kNWJOREttUDNUaVpyUWtyZ1RkcDRybXp5V280czVHbHFXV09CWG92TUpYMGxuUmFsTkJyeUw4ZTV3SDFPaHVlNXBnYnVkeE1wS3FpcHJkMXlrVzFnSVFBSXppUVRydHFHQktR?oc=5",
+      "published_at": "2026-12-25T22:23:00+00:00",
+      "weight": 1.0,
+      "created_at": "2026-12-30T08:44:58+00:00",
+      "sectors": [
+        "bigtech_ai",
+        "semiconductor"
+      ],
+      "sector_labels": [
+        "미국 빅테크 · AI CAPEX · 클라우드",
+        "반도체 · D램/낸드 가격 · HBM · 수출"
+      ],
+      "profile": {
+        "role": "매크로 전설 · Duquesne Family Office",
+        "focus": [
+          "macro_us",
+          "bigtech_ai",
+          "commodities"
+        ],
+        "config_weight": 1.0
+      }
+    },
+    {
+      "id": 2,
+      "run_date": "2026-12-28",
+      "investor_id": "ray_dalio",
+      "investor_name": "Ray Dalio",
+      "stance": "bearish",
+      "summary": "부채 위기(Debt Crisis) 도래를 경고하며 투자자들에게 마켓 타이밍 시도를 중단할 것을 촉구함",
+      "source_title": "Ray Dalio Predicts Debt Crisis, Urges Ditching Market Timing - Bitcoin News",
+      "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQNXgwaTVaenJMMUhTMHU0TzVVd2VZOERYeVhwVXZUYmxLSzNJMTY3VG8zeWp0VFN0cGRzb05mWE9fTEVJMFJwaHVUbTc4UGxiZ2xwWGFMak1aQk9IYTFsQktYX29ESDFHTjJ6dmVsU2NRaF9EZzVuRTFGc2FoejIwTFRlMjdwdTFaZXlEMFo3YnE2TXZaSWJpVg?oc=5",
+      "published_at": "2026-12-25T18:00:00+00:00",
+      "weight": 0.9,
+      "created_at": "2026-12-30T08:44:58+00:00",
+      "sectors": [
+        "macro_us",
+        "commodities"
+      ],
+      "sector_labels": [
+        "거시경제 · 금리 · 유동성",
+        "원자재 · 원유 · 구리 · 금 · 천연가스"
+      ],
+      "profile": {
+        "role": "Bridgewater 창립자 · 부채·금리·금·지정학 사이클",
+        "focus": [
+          "macro_us",
+          "commodities",
+          "defense_geopolitics"
+        ],
+        "config_weight": 0.9
+      }
+    },
+    {
+      "id": 3,
+      "run_date": "2026-12-28",
+      "investor_id": "bill_ackman",
+      "investor_name": "Bill Ackman",
+      "stance": "bullish",
+      "summary": "현재 주식 시장이 '터무니없이 저렴하다(Stupid Cheap)'고 평가하며 증시에 강한 매수 시각을 드러냄",
+      "source_title": "Bill Ackman Just Called Stocks 'Stupid Cheap.' Here Are the Billionaire's 3 Biggest Bets - Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOaVhZNlRhbzZLWnpaTnpBYTh6YS05WjIySVFsMnpDcmZGTTNGVkVBc3RLaHVITE0zVlQ1eWFGTE0yMjU1MlR2Nlc4cTl6M0ROc3p4d0pSc2I4b0M2d0l3N2xvdWVsaVpsNktmTl9fWUZpTE44WTd3MVVvZWxNdVF0dzEyd2FSOGMyWXB2YUpmUFkybmppeHZQUXZ1WQ?oc=5",
+      "published_at": "2026-12-21T08:00:00+00:00",
+      "weight": 0.8,
+      "created_at": "2026-12-30T08:44:58+00:00",
+      "sectors": [
+        "macro_us",
+        "bigtech_ai"
+      ],
+      "sector_labels": [
+        "거시경제 · 금리 · 유동성",
+        "미국 빅테크 · AI CAPEX · 클라우드"
+      ],
+      "profile": {
+        "role": "Pershing Square · 매크로·금리·대형주",
+        "focus": [
+          "macro_us",
+          "bigtech_ai"
+        ],
+        "config_weight": 0.8
+      }
+    },
+    {
+      "id": 4,
+      "run_date": "2026-12-28",
+      "investor_id": "michael_burry",
+      "investor_name": "Michael Burry",
+      "stance": "bullish",
+      "summary": "2027년을 겨냥해 엔비디아(Nvidia) 주가 반등에 베팅하며 AI 반도체 회복 가능성에 무게를 둠",
+      "source_title": "5 Best AI Stocks to Buy for 2027 as Michael Burry Bets on an Nvidia Rebound - Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdnZnM0U5UGlBVVRLV1JPYTZMYmY4LU96X25RLVFfMWFMelF2LTlDUzZKNWFXYk52OUtBQ2dMSmVUYzF4Rjk0U0Y3N3dwY0FMZ2RoTXcxUlZoTFZSS3R6ZWtyQWNJN3hOVVRibnNQdnNOd3oyNjRBUG9lbDBuT19NTU9vQ2hHd3RDTGxEU19R?oc=5",
+      "published_at": "2026-12-23T00:39:00+00:00",
+      "weight": 0.75,
+      "created_at": "2026-12-30T08:44:58+00:00",
+      "sectors": [
+        "semiconductor",
+        "bigtech_ai"
+      ],
+      "sector_labels": [
+        "반도체 · D램/낸드 가격 · HBM · 수출",
+        "미국 빅테크 · AI CAPEX · 클라우드"
+      ],
+      "profile": {
+        "role": "Scion Asset Management · 역발상·버블 경고",
+        "focus": [
+          "macro_us",
+          "semiconductor",
+          "bigtech_ai"
+        ],
+        "config_weight": 0.75
+      }
+    },
+    {
+      "id": 6,
+      "run_date": "2026-12-28",
+      "investor_id": "tom_lee",
+      "investor_name": "Tom Lee",
+      "stance": "bullish",
+      "summary": "S&P 500 지수가 2027년 5월까지 15% 급등해 사상 최고치를 경신할 것으로 전망하며 추가 매수 신호를 기다리는 것은 큰 실수라고 강조함",
+      "source_title": "Tom Lee Sees S&P 500 Surging 15% To Record Highs By May 2027 — Says Investors Waiting For Another Buy Signal Is A ‘Huge Mistake’ - Stocktwits",
+      "source_url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOUDE4OTVWR19qSWt2XzdiUDdqLVZOMXRUalhaVlQ4RlhUSjA2cUdleGdFaFYta3B1NXg0RWRsOC1rUDVlWEt2QTJqakd5UnBhWFJWZG91ckVqZFVydDdPZjJ3LW11MWRqSk15a3pOYXktazlqV0Y0cnVpVjlHbWZWRl90Z2xEa0t2MFlpSGF1TjJ0TEhzVDJwLTBBZllrU2xXdjRTeFEwOHlrOWtsVkZ1NTF3ZEZsUFUxb2JvQmxsUWd3bXJscmItWWxOOTBiQzhLb182ZDROREMwQWhPVkNFMg?oc=5",
+      "published_at": "2026-12-23T02:14:00+00:00",
+      "weight": 0.7,
+      "created_at": "2026-12-30T08:44:58+00:00",
+      "sectors": [
+        "macro_us",
+        "bigtech_ai"
+      ],
+      "sector_labels": [
+        "거시경제 · 금리 · 유동성",
+        "미국 빅테크 · AI CAPEX · 클라우드"
+      ],
+      "profile": {
+        "role": "Fundstrat · 월가 모멘텀·리테일/기관 수급",
+        "focus": [
+          "macro_us",
+          "bigtech_ai"
+        ],
+        "config_weight": 0.7
+      }
+    },
+    {
+      "id": 5,
+      "run_date": "2026-12-28",
+      "investor_id": "cathie_wood",
+      "investor_name": "Cathie Wood",
+      "stance": "neutral",
+      "summary": "ARK가 한 주 만에 엔비디아 보유 비중을 거의 절반으로 줄이고 TSMC 지분을 20% 확대하며 AI 반도체 내 파운드리 중심으로 포트폴리오를 재편함",
+      "source_title": "Cathie Wood's ARK Boosted Its Taiwan Semiconductor Stake 20% in a Week While Nearly Halving NVIDIA. TSM Has Climbed 8% Over That Stretch - 24/7 Wall St.",
+      "source_url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPX1hKM204SGhmejhxcG1kemRtWDQ1U0psMGJiR1hTeW1Wejl2cjNweG1NUTVQanQxZV9lUy1YaWRTRmRGS05tMzltak5ZVWlIUWw3MkcydTJvejYzdkhCZldCVndXTzFqUVVWWThRcThkVEI2MElOd2ptd0REUDlmR19SSFdDMEprMG41SG5IUjQ0d0QwaHl5WExMMG5peTZnNDhLRDRHRUppUkhYX3IxZFRWVUtmVERJS1hEcF9WWnBCQVpNVXFWeGd4dnlyeUxCb2VtcHB6U1h6aVcyRHg1a1E4OWpONFNMbXptT3VKNGhUaTluQ2NaZlZUTWZXTmlZck9TM25Taw?oc=5",
+      "published_at": "2026-12-23T16:03:00+00:00",
+      "weight": 0.65,
+      "created_at": "2026-12-30T08:44:58+00:00",
+      "sectors": [
+        "semiconductor",
+        "bigtech_ai"
+      ],
+      "sector_labels": [
+        "반도체 · D램/낸드 가격 · HBM · 수출",
+        "미국 빅테크 · AI CAPEX · 클라우드"
+      ],
+      "profile": {
+        "role": "ARK Invest · AI/혁신주 심리 지표",
+        "focus": [
+          "bigtech_ai"
+        ],
+        "config_weight": 0.65
+      }
+    }
+  ]
+}

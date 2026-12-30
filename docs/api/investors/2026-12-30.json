@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-30",
+  "available_dates": [
+    "2026-12-30",
+    "2026-12-29",
+    "2026-12-28"
+  ],
+  "count": 8,
+  "items": [
+    {
+      "id": 13,
+      "run_date": "2026-12-30",
+      "investor_id": "druckenmiller",
+      "investor_name": "Stanley Druckenmiller",
+      "stance": "bullish",
+      "summary": "AI 혁명 초기에 매도했던 팔란티어(Palantir) 주식을 최근 다시 매수하며 AI 소프트웨어 익스포저를 재확대.",
+      "source_title": "Stanley Druckenmiller Dumped Palantir Stock Earlier in the Artificial Intelligence (AI) Revolution. Here's Why He Just Bought It Back. - Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQeGU1c0J5aDZrVFdQckxoM0JPeDRFNmpDS3EyN0FjbVhiRFdJS3V5bmlNbnYtQmxVeEd6OFUybzNLZ3NkWVF6SzFDbUVDSndzTWNwM0ZWZnQtVVl1TXA1cy1jZlJtQ2YwZ05aT1BRc1JZdnVXMDFDVmsyY2l4VGdjRFI2T3lvNWRmZm4zTXpMOWdkTFhmOTdIRFZFZnl0eU9UUFZZTmExeXU0N0ly?oc=5",
+      "published_at": "2026-12-24T18:20:02+00:00",
+      "weight": 1.0,
+      "created_at": "2026-12-30T08:50:38+00:00",
+      "sectors": [
+        "bigtech_ai"
+      ],
+      "sector_labels": [
+        "미국 빅테크 · AI CAPEX · 클라우드"
+      ],
+      "profile": {
+        "role": "매크로 전설 · Duquesne Family Office",
+        "focus": [
+          "macro_us",
+          "bigtech_ai",
+          "commodities"
+        ],
+        "config_weight": 1.0
+      }
+    },
+    {
+      "id": 14,
+      "run_date": "2026-12-30",
+      "investor_id": "druckenmiller",
+      "investor_name": "Stanley Druckenmiller",
+      "stance": "bearish",
+      "summary": "미국 주요 항공사 2곳의 주식 약 140만 주를 매도하며 항공 업종에서 완전히 철수.",
+      "source_title": "Billionaire Stanley Druckenmiller's Fund Dumped Nearly 1.4 Million Shares and Walked Away From 2 Major U.S. Airlines - 24/7 Wall St.",
+      "source_url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNZHNHTnNPeURmSy1WZllxZFVXLThFUk1OMkFjOHR0enRET2dJVEtqd1g4REN2eVNzVWJCLU5PbHhReklRWEgzbE9yWk90MTUxNG1IdUZid2V3aXlYM1k4b05VcDEtNTdfZzRxWlVMRVBzbHpjQVpya3N3bVFGYkVIOGV1b3RkME11ZkxVay1lUFpFakxkTGQzWXl2SzRmeFUxZFEwVWRxLVR1V3huQlR4dFdwdjZscF9RUHAzNWt4RFl2VmNUcDNEMlBiSmh5T3B2aTY4TTlLVi01QnlEaTVub25TbS1jVERmRUZWU040RQ?oc=5",
+      "published_at": "2026-12-26T19:34:00+00:00",
+      "weight": 1.0,
+      "created_at": "2026-12-30T08:50:38+00:00",
+      "sectors": [
+        "macro_us"
+      ],
+      "sector_labels": [
+        "거시경제 · 금리 · 유동성"
+      ],
+      "profile": {
+        "role": "매크로 전설 · Duquesne Family Office",
+        "focus": [
+          "macro_us",
+          "bigtech_ai",
+          "commodities"
+        ],
+        "config_weight": 1.0
+      }
+    },
+    {
+      "id": 20,
+      "run_date": "2026-12-30",
+      "investor_id": "jensen_huang",
+      "investor_name": "Jensen Huang",
+      "stance": "cautious",
+      "summary": "미국의 대중 AI 칩 수출 통제가 강화되고 있으나 최신 규제 역시 중국의 추격을 완전히 막지는 못할 것이라는 평가 속에 지정학 리스크 지속.",
+      "source_title": "Washington is tightening its grip on AI chip exports, but the newest crackdown still won’t stop China - Fortune",
+      "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNQzhCYTFHdm91YXFYOWFvSFFNV3FoQmhPdlFjSGo3UVJsbVpvLWxBODlFLVEtSFJlbGI1WGRFdlVzTHNYbmVuWElBc2NfbHp6X0xVZ0ZhV0FJR09VZzFKbkk1cUxkMzdZc2hIbzg4LUlzT3Y2elhlNjZpa1FSbmZGM0p5R1pLbXNuc1ZTckFkLTNkcnRHUVIzSmlCLWR4NlpleHpYakI1ZE5ERTRSNU5HejFlZnkxR21KeVE0?oc=5",
+      "published_at": "2026-12-24T08:04:00+00:00",
+      "weight": 0.95,
+      "created_at": "2026-12-30T08:50:38+00:00",
+      "sectors": [
+        "semiconductor",
+        "bigtech_ai"
+      ],
+      "sector_labels": [
+        "반도체 · D램/낸드 가격 · HBM · 수출",
+        "미국 빅테크 · AI CAPEX · 클라우드"
+      ],
+      "profile": {
+        "role": "NVIDIA CEO · AI 인프라·GPU/HBM 수요 최전선",
+        "focus": [
+          "semiconductor",
+          "bigtech_ai",
+          "power_energy"
+        ],
+        "config_weight": 0.95
+      }
+    },
+    {
+      "id": 15,
+      "run_date": "2026-12-30",
+      "investor_id": "ray_dalio",
+      "investor_name": "Ray Dalio",
+      "stance": "cautious",
+      "summary": "부채 위기 도래 가능성을 경고하는 한편, 단기 마켓 타이밍 시도를 중단할 것을 권고.",
+      "source_title": "Ray Dalio Predicts Debt Crisis, Urges Ditching Market Timing - Bitcoin News",
+      "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQNXgwaTVaenJMMUhTMHU0TzVVd2VZOERYeVhwVXZUYmxLSzNJMTY3VG8zeWp0VFN0cGRzb05mWE9fTEVJMFJwaHVUbTc4UGxiZ2xwWGFMak1aQk9IYTFsQktYX29ESDFHTjJ6dmVsU2NRaF9EZzVuRTFGc2FoejIwTFRlMjdwdTFaZXlEMFo3YnE2TXZaSWJpVg?oc=5",
+      "published_at": "2026-12-25T18:00:00+00:00",
+      "weight": 0.9,
+      "created_at": "2026-12-30T08:50:38+00:00",
+      "sectors": [
+        "macro_us"
+      ],
+      "sector_labels": [
+        "거시경제 · 금리 · 유동성"
+      ],
+      "profile": {
+        "role": "Bridgewater 창립자 · 부채·금리·금·지정학 사이클",
+        "focus": [
+          "macro_us",
+          "commodities",
+          "defense_geopolitics"
+        ],
+        "config_weight": 0.9
+      }
+    },
+    {
+      "id": 16,
+      "run_date": "2026-12-30",
+      "investor_id": "buffett_berkshire",
+      "investor_name": "Warren Buffett / Berkshire Hathaway",
+      "stance": "cautious",
+      "summary": "2026년 반도체 지수 최악의 하락일 59일 중 39일 동안 버크셔 해서웨이가 상승하며 반도체 변동성 국면에서의 방어적 대안 성격을 입증.",
+      "source_title": "Berkshire Rose on 39 of the Chip Stock Index's 59 Worst Days in 2026 - Startup Fortune",
+      "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPY0psVC10ZGdZNzNhcW9hbzFhM2pfQVdVSEZmeUYtU3N5MkhleTlNTjZhczVLU3NTSzNBSmlxYjFJQVM3MXkxNGFXcnRsamlySG1QREJKWHVCT202TzV3WDFEM29vQjlEZldpSDZGRnlzbUk5dzNRZlN1Y0ZjTFlKaFhFYnFOd1N5SVFOTnZXYkNLMGJzVVlQcWcyQQ?oc=5",
+      "published_at": "2026-12-27T19:38:03+00:00",
+      "weight": 0.9,
+      "created_at": "2026-12-30T08:50:38+00:00",
+      "sectors": [
+        "macro_us",
+        "semiconductor"
+      ],
+      "sector_labels": [
+        "거시경제 · 금리 · 유동성",
+        "반도체 · D램/낸드 가격 · HBM · 수출"
+      ],
+      "profile": {
+        "role": "버크셔 해서웨이 · 현금 비중 · 밸류에이션 신호",
+        "focus": [
+          "macro_us",
+          "commodities"
+        ],
+        "config_weight": 0.9
+      }
+    },
+    {
+      "id": 17,
+      "run_date": "2026-12-30",
+      "investor_id": "bill_ackman",
+      "investor_name": "Bill Ackman",
+      "stance": "bullish",
+      "summary": "핵심 AI 주식 2종목에 총 42억 달러를 집중 투자하며 AI 섹터에 대한 긍정적 스탠스를 유지.",
+      "source_title": "Billionaire Bill Ackman Has $4.2 Billion Invested in These 2 No-Brainer Artificial Intelligence (AI) Stocks - The Motley Fool",
+      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPTmNZckZJQ05aRUFFT0JPTzlvUjdwWE1NeS1uckVweDlnTEk4X20zSGhscDFJa1lLWEdZS2lhcXlIX3hlcTBVSVpkLVlYN185SE5EcVNNZXhlWXFlWlRVd0xGY2JhSU9FdVluelAwNWlHaE82cXFxcEs4WDRocVdGVXhJNGZKcDZVaV92YlFJazd2X0NYT1dWYm01d0pYLXAzdzVBeGF5a09GVFJrRE51UnhDZzZLckVBTUdVZmo1TktxbTBrVkFQYnJqQnNrOFFwVFNWanBiZzRzRmg3WkVQU01VR1k?oc=5",
+      "published_at": "2026-12-24T14:00:02+00:00",
+      "weight": 0.8,
+      "created_at": "2026-12-30T08:50:38+00:00",
+      "sectors": [
+        "bigtech_ai"
+      ],
+      "sector_labels": [
+        "미국 빅테크 · AI CAPEX · 클라우드"
+      ],
+      "profile": {
+        "role": "Pershing Square · 매크로·금리·대형주",
+        "focus": [
+          "macro_us",
+          "bigtech_ai"
+        ],
+        "config_weight": 0.8
+      }
+    },
+    {
+      "id": 18,
+      "run_date": "2026-12-30",
+      "investor_id": "michael_burry",
+      "investor_name": "Michael Burry",
+      "stance": "neutral",
+      "summary": "영국 주택 시장에 대한 투자 포지션을 새롭게 구축.",
+      "source_title": "Big Short’s Michael Burry Places a Bet on British Housing Market - Bloomberg.com",
+      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZVU3VlFDd3RLVXR1X0FDSkxNb3FVVVRtWmRBdDByWXdId1dNRm9XdHF1RmJuVkxWQkoyUlp6cmQ0OHIyV0kzdlU1YmNoTk52TFhIV2lnNUxpN1JqeWhMbUtYNGh4X0dkRmRybHphN2xjdVVDRXUyenBmM3VvMVFRcUpYVEdBY3h5d2dtcXBRcE5SNEJPcWRGWFpFeGtrZUppQ0w5dGU4RWhBMGd3WWN6dGFGYm10dw?oc=5",
+      "published_at": "2026-12-24T12:19:24+00:00",
+      "weight": 0.75,
+      "created_at": "2026-12-30T08:50:38+00:00",
+      "sectors": [
+        "macro_us"
+      ],
+      "sector_labels": [
+        "거시경제 · 금리 · 유동성"
+      ],
+      "profile": {
+        "role": "Scion Asset Management · 역발상·버블 경고",
+        "focus": [
+          "macro_us",
+          "semiconductor",
+          "bigtech_ai"
+        ],
+        "config_weight": 0.75
+      }
+    },
+    {
+      "id": 19,
+      "run_date": "2026-12-30",
+      "investor_id": "cathie_wood",
+      "investor_name": "Cathie Wood",
+      "stance": "neutral",
+      "summary": "TSMC 주식을 900만 달러 규모로 매수하는 한편 테슬라와 엔비디아 보유 비중은 일부 축소하며 AI 포트폴리오를 리밸런싱.",
+      "source_title": "Cathie Wood Buys $9 Million in TSMC Stock, Trims Tesla and Nvidia - Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPaGNtVjIta1htSGFiMTUySXhjQlI4WnVsWFp3NnZDbGp0WHlCMUFSRFFyOTQyRGFCQnhsOTRBaFFucGFJajVpSVE1ZHhEc3FPSWxwMWZ5WlRoVEpueDUwaHpNdXpyaXkyRFlpUDZTYjJ2ZXlIb3FJLUJ3TVVhOTFhSmFYWTBKSGJ6NGJRak14N0RaTDIxSXc?oc=5",
+      "published_at": "2026-12-28T18:29:42+00:00",
+      "weight": 0.65,
+      "created_at": "2026-12-30T08:50:38+00:00",
+      "sectors": [
+        "bigtech_ai",
+        "semiconductor"
+      ],
+      "sector_labels": [
+        "미국 빅테크 · AI CAPEX · 클라우드",
+        "반도체 · D램/낸드 가격 · HBM · 수출"
+      ],
+      "profile": {
+        "role": "ARK Invest · AI/혁신주 심리 지표",
+        "focus": [
+          "bigtech_ai"
+        ],
+        "config_weight": 0.65
+      }
+    }
+  ]
+}

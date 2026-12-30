@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-29",
+  "available_dates": [
+    "2026-12-30",
+    "2026-12-29",
+    "2026-12-28"
+  ],
+  "count": 6,
+  "items": [
+    {
+      "id": 7,
+      "run_date": "2026-12-29",
+      "investor_id": "druckenmiller",
+      "investor_name": "Stanley Druckenmiller",
+      "stance": "cautious",
+      "summary": "2026년 AI 주가 하락에 앞서 AMD와 알파벳을 전량 매도하며 시장 과열 국면 참여를 거부('I'm Not Playing')하는 신중한 스탠스 표명",
+      "source_title": "Stanley Druckenmiller Bought $6 Billion of Tech Stocks in March 2000 and Lost $3 Billion in 6 Weeks. In 2026, He Sold Out of AMD and Alphabet Before AI Stocks Fell and Says ‘I’m Not Playing’ - Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOXJNN011bVduMDlmR29VNEJGOTBDNnduaUVmSWpVQl9kd2drTnl5QkVJWnBwS3Z5Ni1RME5mQU5PX09kNWJOREttUDNUaVpyUWtyZ1RkcDRybXp5V280czVHbHFXV09CWG92TUpYMGxuUmFsTkJyeUw4ZTV3SDFPaHVlNXBnYnVkeE1wS3FpcHJkMXlrVzFnSVFBSXppUVRydHFHQktR?oc=5",
+      "published_at": "2026-12-25T22:23:00+00:00",
+      "weight": 1.0,
+      "created_at": "2026-12-30T08:48:01+00:00",
+      "sectors": [
+        "bigtech_ai",
+        "semiconductor"
+      ],
+      "sector_labels": [
+        "미국 빅테크 · AI CAPEX · 클라우드",
+        "반도체 · D램/낸드 가격 · HBM · 수출"
+      ],
+      "profile": {
+        "role": "매크로 전설 · Duquesne Family Office",
+        "focus": [
+          "macro_us",
+          "bigtech_ai",
+          "commodities"
+        ],
+        "config_weight": 1.0
+      }
+    },
+    {
+      "id": 8,
+      "run_date": "2026-12-29",
+      "investor_id": "druckenmiller",
+      "investor_name": "Stanley Druckenmiller",
+      "stance": "bullish",
+      "summary": "AI 혁명 초기 매도했던 팔란티어(Palantir) 주식을 최근 재매수하며 선별적 AI 종목에 대한 긍정적 시각 반영",
+      "source_title": "Stanley Druckenmiller Dumped Palantir Stock Earlier in the Artificial Intelligence (AI) Revolution. Here's Why He Just Bought It Back. - Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQeGU1c0J5aDZrVFdQckxoM0JPeDRFNmpDS3EyN0FjbVhiRFdJS3V5bmlNbnYtQmxVeEd6OFUybzNLZ3NkWVF6SzFDbUVDSndzTWNwM0ZWZnQtVVl1TXA1cy1jZlJtQ2YwZ05aT1BRc1JZdnVXMDFDVmsyY2l4VGdjRFI2T3lvNWRmZm4zTXpMOWdkTFhmOTdIRFZFZnl0eU9UUFZZTmExeXU0N0ly?oc=5",
+      "published_at": "2026-12-24T18:20:02+00:00",
+      "weight": 1.0,
+      "created_at": "2026-12-30T08:48:01+00:00",
+      "sectors": [
+        "bigtech_ai"
+      ],
+      "sector_labels": [
+        "미국 빅테크 · AI CAPEX · 클라우드"
+      ],
+      "profile": {
+        "role": "매크로 전설 · Duquesne Family Office",
+        "focus": [
+          "macro_us",
+          "bigtech_ai",
+          "commodities"
+        ],
+        "config_weight": 1.0
+      }
+    },
+    {
+      "id": 9,
+      "run_date": "2026-12-29",
+      "investor_id": "ray_dalio",
+      "investor_name": "Ray Dalio",
+      "stance": "bearish",
+      "summary": "부채 위기(Debt Crisis)를 예고하며 마켓 타이밍 시도를 중단할 것을 경고",
+      "source_title": "Ray Dalio Predicts Debt Crisis, Urges Ditching Market Timing - Bitcoin News",
+      "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQNXgwaTVaenJMMUhTMHU0TzVVd2VZOERYeVhwVXZUYmxLSzNJMTY3VG8zeWp0VFN0cGRzb05mWE9fTEVJMFJwaHVUbTc4UGxiZ2xwWGFMak1aQk9IYTFsQktYX29ESDFHTjJ6dmVsU2NRaF9EZzVuRTFGc2FoejIwTFRlMjdwdTFaZXlEMFo3YnE2TXZaSWJpVg?oc=5",
+      "published_at": "2026-12-25T18:00:00+00:00",
+      "weight": 0.9,
+      "created_at": "2026-12-30T08:48:01+00:00",
+      "sectors": [
+        "macro_us"
+      ],
+      "sector_labels": [
+        "거시경제 · 금리 · 유동성"
+      ],
+      "profile": {
+        "role": "Bridgewater 창립자 · 부채·금리·금·지정학 사이클",
+        "focus": [
+          "macro_us",
+          "commodities",
+          "defense_geopolitics"
+        ],
+        "config_weight": 0.9
+      }
+    },
+    {
+      "id": 10,
+      "run_date": "2026-12-29",
+      "investor_id": "bill_ackman",
+      "investor_name": "Bill Ackman",
+      "stance": "bullish",
+      "summary": "주식 시장이 매우 저렴('Stupid Cheap')하다고 평가하며 2027년 전 AI 관련주 적극 매수 관점 제시",
+      "source_title": "Billionaire Bill Ackman Says Stocks Are \"Stupid Cheap.\" 2 Artificial Intelligence (AI) Stocks to Buy Hand Over Fist Before 2027. - The Motley Fool",
+      "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPZjNsT1c3SERqejlPNU96dGVHaVB0MW9NRkxwWXV0ejNOb2doZG9DVzZud2FGb2lDejhIR2ZFWDF1SHdEVDhmYXN5cllOV19qdXVPaXFLVVB3VTRyb0M3MWl0UEdhN3cyQURCTld5OTJQMkxyZVM2SXRRXzFIaWtCTHBVdDVYeW9JYmhMdXJaRndOXzNOanFhZE8xVE00UzgxdU5SWVVqNDFhdTQzOVFGU2tBN0VvSEZuSFU1ZGhSMmh1R3VuRC1SM1pjWURnaDl5eG5ZalExM3hDbHdpMjBRUTZXdEgzd1hFWVJqRmhuaW5PYWZJeWdzYQ?oc=5",
+      "published_at": "2026-12-22T14:00:02+00:00",
+      "weight": 0.8,
+      "created_at": "2026-12-30T08:48:01+00:00",
+      "sectors": [
+        "macro_us",
+        "bigtech_ai"
+      ],
+      "sector_labels": [
+        "거시경제 · 금리 · 유동성",
+        "미국 빅테크 · AI CAPEX · 클라우드"
+      ],
+      "profile": {
+        "role": "Pershing Square · 매크로·금리·대형주",
+        "focus": [
+          "macro_us",
+          "bigtech_ai"
+        ],
+        "config_weight": 0.8
+      }
+    },
+    {
+      "id": 12,
+      "run_date": "2026-12-29",
+      "investor_id": "tom_lee",
+      "investor_name": "Tom Lee",
+      "stance": "bullish",
+      "summary": "2027년 5월까지 S&P 500 지수가 15% 급등해 사상 최고치를 경신할 것으로 전망하며 추가 매수 신호를 기다리는 전략을 큰 실수로 평가",
+      "source_title": "Tom Lee Sees S&P 500 Surging 15% To Record Highs By May 2027 — Says Investors Waiting For Another Buy Signal Is A ‘Huge Mistake’ - Stocktwits",
+      "source_url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOUDE4OTVWR19qSWt2XzdiUDdqLVZOMXRUalhaVlQ4RlhUSjA2cUdleGdFaFYta3B1NXg0RWRsOC1rUDVlWEt2QTJqakd5UnBhWFJWZG91ckVqZFVydDdPZjJ3LW11MWRqSk15a3pOYXktazlqV0Y0cnVpVjlHbWZWRl90Z2xEa0t2MFlpSGF1TjJ0TEhzVDJwLTBBZllrU2xXdjRTeFEwOHlrOWtsVkZ1NTF3ZEZsUFUxb2JvQmxsUWd3bXJscmItWWxOOTBiQzhLb182ZDROREMwQWhPVkNFMg?oc=5",
+      "published_at": "2026-12-23T02:14:00+00:00",
+      "weight": 0.7,
+      "created_at": "2026-12-30T08:48:01+00:00",
+      "sectors": [
+        "macro_us"
+      ],
+      "sector_labels": [
+        "거시경제 · 금리 · 유동성"
+      ],
+      "profile": {
+        "role": "Fundstrat · 월가 모멘텀·리테일/기관 수급",
+        "focus": [
+          "macro_us",
+          "bigtech_ai"
+        ],
+        "config_weight": 0.7
+      }
+    },
+    {
+      "id": 11,
+      "run_date": "2026-12-29",
+      "investor_id": "cathie_wood",
+      "investor_name": "Cathie Wood",
+      "stance": "neutral",
+      "summary": "TSMC 주식을 900만 달러 매수하는 동시에 테슬라와 엔비디아 비중을 축소하며 AI·반도체 포트폴리오 리밸런싱 단행",
+      "source_title": "Cathie Wood Buys $9 Million in TSMC Stock, Trims Tesla and Nvidia - Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPaGNtVjIta1htSGFiMTUySXhjQlI4WnVsWFp3NnZDbGp0WHlCMUFSRFFyOTQyRGFCQnhsOTRBaFFucGFJajVpSVE1ZHhEc3FPSWxwMWZ5WlRoVEpueDUwaHpNdXpyaXkyRFlpUDZTYjJ2ZXlIb3FJLUJ3TVVhOTFhSmFYWTBKSGJ6NGJRak14N0RaTDIxSXc?oc=5",
+      "published_at": "2026-12-28T18:29:42+00:00",
+      "weight": 0.65,
+      "created_at": "2026-12-30T08:48:01+00:00",
+      "sectors": [
+        "semiconductor",
+        "bigtech_ai"
+      ],
+      "sector_labels": [
+        "반도체 · D램/낸드 가격 · HBM · 수출",
+        "미국 빅테크 · AI CAPEX · 클라우드"
+      ],
+      "profile": {
+        "role": "ARK Invest · AI/혁신주 심리 지표",
+        "focus": [
+          "bigtech_ai"
+        ],
+        "config_weight": 0.65
+      }
+    }
+  ]
+}

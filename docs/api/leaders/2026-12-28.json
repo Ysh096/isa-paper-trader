@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-28",
+  "available_dates": [
+    "2026-12-30",
+    "2026-12-29",
+    "2026-12-28"
+  ],
+  "count": 7,
+  "items": [
+    {
+      "id": 1,
+      "run_date": "2026-12-28",
+      "rank": 1,
+      "ticker": "487240.KS",
+      "name": "KODEX AI전력핵심설비",
+      "theme": "kr_power",
+      "change_5d_pct": -0.71,
+      "change_20d_pct": 24.74,
+      "rs_score": 16.24,
+      "volume_ratio": 0.36,
+      "catalyst_summary": "20D +24.7% · 5D -0.7% · S&P대비 RS +21.3%p · 거래량비 0.36x",
+      "created_at": "2026-12-30T08:43:35+00:00"
+    },
+    {
+      "id": 2,
+      "run_date": "2026-12-28",
+      "rank": 2,
+      "ticker": "449450.KS",
+      "name": "PLUS K방산",
+      "theme": "defense",
+      "change_5d_pct": 7.9,
+      "change_20d_pct": 11.65,
+      "rs_score": 9.66,
+      "volume_ratio": 0.63,
+      "catalyst_summary": "20D +11.7% · 5D +7.9% · S&P대비 RS +8.2%p · 거래량비 0.63x",
+      "created_at": "2026-12-30T08:43:35+00:00"
+    },
+    {
+      "id": 3,
+      "run_date": "2026-12-28",
+      "rank": 3,
+      "ticker": "466920.KS",
+      "name": "SOL 조선TOP3플러스",
+      "theme": "shipbuilding",
+      "change_5d_pct": -2.04,
+      "change_20d_pct": 10.03,
+      "rs_score": 5.55,
+      "volume_ratio": 0.73,
+      "catalyst_summary": "20D +10.0% · 5D -2.0% · S&P대비 RS +6.6%p · 거래량비 0.73x",
+      "created_at": "2026-12-30T08:43:35+00:00"
+    },
+    {
+      "id": 4,
+      "run_date": "2026-12-28",
+      "rank": 4,
+      "ticker": "487230.KS",
+      "name": "KODEX 미국AI전력핵심인프라",
+      "theme": "ai_power",
+      "change_5d_pct": 0.03,
+      "change_20d_pct": 7.9,
+      "rs_score": 4.68,
+      "volume_ratio": 0.57,
+      "catalyst_summary": "20D +7.9% · 5D +0.0% · S&P대비 RS +4.5%p · 거래량비 0.57x",
+      "created_at": "2026-12-30T08:43:35+00:00"
+    },
+    {
+      "id": 5,
+      "run_date": "2026-12-28",
+      "rank": 5,
+      "ticker": "418660.KS",
+      "name": "TIGER 미국나스닥100레버리지(합성)",
+      "theme": "us_tech_2x",
+      "change_5d_pct": 4.53,
+      "change_20d_pct": 6.41,
+      "rs_score": 3.24,
+      "volume_ratio": 0.9,
+      "catalyst_summary": "20D +6.4% · 5D +4.5% · S&P대비 RS +3.0%p · 거래량비 0.90x",
+      "created_at": "2026-12-30T08:43:35+00:00"
+    },
+    {
+      "id": 6,
+      "run_date": "2026-12-28",
+      "rank": 6,
+      "ticker": "161510.KS",
+      "name": "PLUS 고배당주",
+      "theme": "dividend",
+      "change_5d_pct": 4.06,
+      "change_20d_pct": 3.54,
+      "rs_score": 2.91,
+      "volume_ratio": 1.24,
+      "catalyst_summary": "20D +3.5% · 5D +4.1% · S&P대비 RS +0.1%p · 거래량비 1.24x",
+      "created_at": "2026-12-30T08:43:35+00:00"
+    },
+    {
+      "id": 7,
+      "run_date": "2026-12-28",
+      "rank": 7,
+      "ticker": "133690.KS",
+      "name": "TIGER 미국나스닥100",
+      "theme": "us_tech",
+      "change_5d_pct": 2.22,
+      "change_20d_pct": 3.59,
+      "rs_score": 2.32,
+      "volume_ratio": 0.6,
+      "catalyst_summary": "20D +3.6% · 5D +2.2% · S&P대비 RS +0.1%p · 거래량비 0.60x",
+      "created_at": "2026-12-30T08:43:35+00:00"
+    }
+  ],
+  "diagnosis": {
+    "run_date": "2026-12-28",
+    "regime": "ROTATION",
+    "market_diagnosis": "현재 시장은 미국 3.7% 고물가와 10년물 국채금리 5.03% 상승이라는 거시 압박에도 VIX가 14.82로 급락하고 S&P500·나스닥100이 60일 이동평균선 돌파를 시도하는 박스권·섹터 순환(ROTATION) 국면입니다. 업황 면에서는 빅테크 AI CAPEX와 아마존 20년 원전 계약, 2027년 전력망 병목에 힘입은 AI 전력 인프라와 한국 2030년 LNG선 잔여 여력 84%가 뒷받침하는 조선이 압도적 주도 테마인 반면, 반도체는 DDR5 현물가 16% 하락과 대중 원격 AI GPU 규제로 단기 혼조세가 뚜렷합니다. 유명 투자자 시각도 드럭켄밀러·달리오의 경계론과 애크먼·톰 리의 강세론이 첨예하게 엇갈려 전면 레버리지 추격보다는 규율 있는 선별 대응이 필수적입니다. 따라서 주식 비중을 76%(한도 78% 이내), 2x 레버리지를 10%(한도 15% 이내)로 절제해 미국 코어·AI 전력 인프라를 중심(주식 내 76%)으로 구축하고, 압도적 팩트를 보유한 한국 AI 전력·조선(합산 18%)을 선별 편입하며 CD금리(12%)·금현물(8%)·현금(4%)으로 총 24% 방어선을 확보합니다.",
+    "llm_provider": "agy:gemini-4-neon-high",
+    "watch_list": [
+      {
+        "ticker": "381180.KS",
+        "trigger_condition": "DDR5 현물 가격 하락세 진정 확인 및 필라델피아 반도체지수(SOX)가 60일 이동평균선(10,430)을 종가 기준 돌파할 때 신규 편입 검토"
+      },
+      {
+        "ticker": "449450.KS",
+        "trigger_condition": "현대로템 이라크 K2 전차 9조 원 본계약 체결 확정 또는 최근 5일 급등(+7.9%) 이후 단기 눌림목(RSI 55 이하) 발생 시 한국 섹터 한도(30%) 내 편입 검토"
+      },
+      {
+        "ticker": "161510.KS",
+        "trigger_condition": "미국 10년물 국채금리가 5.2%를 상회하며 성장주 밸류에이션 압박이 심화되고 고배당주 거래량 강세(1.2x 이상)가 지속될 때 방어적 주식 대안으로 편입 검토"
+      },
+      {
+        "ticker": "160580.KS",
+        "trigger_condition": "구리 선물(HG=F)이 60일 이동평균선(6.02달러)을 회복하고 2027년 미국 구리 관세 불확실성이 해소될 때 글로벌 원자재 분산 자산으로 편입 검토"
+      }
+    ],
+    "thesis_reviews": [],
+    "regime_detail": {
+      "run_date": "2026-12-28",
+      "regime": "ROTATION",
+      "glide_month": 1,
+      "glide_label": "공격·수익 추구기 (1-12개월차)",
+      "vix": 14.82,
+      "spx_above_ma20": true,
+      "spx_above_ma60": false,
+      "ndx_above_ma60": false,
+      "commodity_momentum": 0.72,
+      "max_leveraged_weight": 0.15,
+      "max_equity_weight": 0.78,
+      "allow_inverse": false,
+      "rationale": "VIX 14.8 (5D -27.3%) | S&P500 MA20 상회 / MA60 하회 (20D +3.5%) | NASDAQ100 MA60 하회 | 원자재(WTI·구리·금) 20D 평균 +0.7% | 판정: 박스권·섹터 순환 국면(ROTATION) — 레버리지 축소, 근본 업황 우위 섹터 선별",
+      "created_at": "2026-12-30T08:43:35+00:00",
+      "min_defensive_weight": 0.22
+    }
+  }
+}
