@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T08:51:49+00:00",
+  "generated_at": "2026-12-31T06:50:03+00:00",
   "has_data": true,
   "next_run_at": "2027-01-04T15:45:00+09:00",
   "next_run_display": "01/04(월) 15:45 KST",
@@ -11,24 +11,24 @@
   },
   "today": {
     "status": "hold",
-    "run_date": "2026-12-30",
+    "run_date": "2026-12-31",
     "is_today": true,
     "run": {
-      "run_id": "run-20261230-d6fe98",
-      "run_date": "2026-12-30",
+      "run_id": "run-20261231-99ce1b",
+      "run_date": "2026-12-31",
       "mode": "daily",
-      "is_trading_day": true,
-      "holiday_reason": "개장일",
-      "regime": "ROTATION",
-      "llm_provider": "agy:gemini-4-neon-high",
-      "status": "completed",
-      "created_at": "2026-12-30T08:49:04+00:00",
-      "finished_at": "2026-12-30T08:51:49+00:00"
+      "is_trading_day": false,
+      "holiday_reason": "연말 휴장일(KRX)",
+      "regime": null,
+      "llm_provider": null,
+      "status": "running",
+      "created_at": "2026-12-31T06:46:30+00:00",
+      "finished_at": null
     },
     "regime": "ROTATION",
     "llm_provider": "agy:gemini-4-neon-high",
     "has_decision": true,
-    "market_diagnosis": "현재 시장은 VIX 15.55 및 하이일드 신용스프레드 3.52%p로 신용·변동성 환경이 안정적이나, 미국 인플레이션 3.7% 고착화와 미 10년물 국채금리 5.06% 상승 부담 속에 S&P500과 나스닥100 모두 60일선을 하회하는 박스권·섹터 순환(ROTATION) 국면입니다. 업황 면에서는 5대 빅테크의 대규모 AI 설비투자 확대와 2027년 전력망 병목 지속, 한국 LNG선 수주 우위(65척 대 22척) 및 BDI 2년 연속 상승이 AI 전력 인프라와 조선 섹터의 압도적 주도력을 견인하는 반면, 미국의 대중 AI GPU 원격 접근 규제와 2027년 메모리 가격 둔화·낸드 하락 전망이 반도체(SOX 5D -4.85%)의 하방 압력으로 작용하고 있습니다. 드럭켄밀러와 빌 애크먼이 핵심 AI 종목 익스포저를 유지·확대하는 가운데 젠슨 황과 워런 버핏·레이 달리오는 지정학 규제와 부채·변동성 리스크에 신중한 스탠스를 보이고 있어 종목·섹터 선별의 중요성이 더욱 커졌습니다. 현 포트폴리오는 주도주 상위권인 한·미 AI 전력 인프라, 조선, 미국 대형 성장주 코어와 24.0%의 방어 자산(CD금리·금·현금)을 균형 있게 배치해 벤치마크 대비 +0.82%p 알파를 기록 중이므로, 과잉 매매를 지양하고 기존 포지션을 유지하며 60일선 돌파 및 금리 안정 여부를 추적합니다.",
+    "market_diagnosis": "오늘 시장은 S&P500(7,331.44)과 나스닥100(27,555.18)이 20일선은 지지하되 60일선을 하회하는 박스권 순환(ROTATION) 국면 속에서, 미 10년물 금리 5.06%와 달러인덱스 107.03의 고금리·강달러 부담이 기술주와 금 가격을 단기 압박하는 흐름입니다. 다만 하이일드 스프레드(3.51%p)와 VIX(16.82)가 안정 구간을 유지하는 가운데, 글로벌 5대 빅테크의 2027년 1.2조 달러 AI CAPEX 전망과 전력망 병목 지속이 미국·한국 AI 전력 인프라(주도주 1·4위) 및 한국 LNG 조선(주도주 3위)의 압도적 상대강도를 견인하고 있습니다. 반면 반도체는 2027년 1분기 D램 상승 둔화·낸드 하락 전환 우려와 수출 통제 이슈가 겹치며 캐시 우드의 엔비디아 지분 절반 매도, 하워드 막스 관점의 마이크론 경계론 등 투자자 시그널도 AI 인프라·소프트웨어(드러켄밀러·애크먼·머스크)와 메모리·칩 간 극명한 차별화를 보입니다. 현재 포트폴리오는 주도주 1·3·4·5·6위를 이미 선점하고 방어 비중 24.1%(한도 22% 이상)와 레버리지 9.8%(한도 15% 이하)를 균형 있게 유지하며 벤치마크 대비 +0.80%p 알파를 기록 중이므로, 불필요한 과잉 매매 없이 전 종목 보유 관망으로 규율을 지킵니다.",
     "approved_actions": [],
     "approved_actions_count": 0,
     "rejected_actions_count": 0,
@@ -40,79 +40,80 @@
     "account_type": "KR_ISA_BROKERAGE",
     "currency": "KRW",
     "initial_capital": 30000000.0,
-    "cash": 1671665.23,
-    "peak_nav": 30316300.23,
+    "cash": 1708565.23,
+    "peak_nav": 30353200.23,
     "lockdown_until": null,
     "start_date": "2026-12-28",
     "end_date": "2028-04-28",
     "realized_pnl_total": 0.0,
+    "distributions_total": 36900.0,
     "total_commission": 1416.35,
-    "updated_at": "2026-12-30T08:51:48+00:00",
+    "updated_at": "2026-12-31T06:50:03+00:00",
     "isa_tax_free_limit_krw": 2000000,
     "isa_excess_tax_rate": 0.099
   },
   "kpi": {
-    "nav_date": "2026-12-30",
-    "cash": 1671665.23,
+    "nav_date": "2026-12-31",
+    "cash": 1708565.23,
     "holdings_value": 28534425.0,
-    "total_nav": 30206090.23,
-    "after_tax_nav": 30206090.23,
+    "total_nav": 30242990.23,
+    "after_tax_nav": 30242990.23,
     "estimated_isa_tax": 0.0,
-    "daily_return_pct": -0.36,
-    "cumulative_return_pct": 0.69,
+    "daily_return_pct": 0.0,
+    "cumulative_return_pct": 0.81,
     "mdd_pct": -0.36,
-    "benchmark_nav": 29959311.78,
-    "benchmark_return_pct": -0.14,
-    "alpha_pct": 0.82,
-    "leveraged_weight": 0.0977,
-    "defensive_weight": 0.2397,
-    "kr_sector_weight": 0.1854,
+    "benchmark_nav": 30001650.25,
+    "benchmark_return_pct": 0.01,
+    "alpha_pct": 0.8,
+    "leveraged_weight": 0.0975,
+    "defensive_weight": 0.2407,
+    "kr_sector_weight": 0.1851,
     "regime": "ROTATION",
-    "created_at": "2026-12-30T08:51:48+00:00",
+    "created_at": "2026-12-31T06:50:03+00:00",
     "source": "daily_nav",
-    "as_of": "2026-12-30",
-    "total_pnl": 206090.23
+    "as_of": "2026-12-31",
+    "total_pnl": 242990.23
   },
   "latest_nav": {
-    "nav_date": "2026-12-30",
-    "cash": 1671665.23,
+    "nav_date": "2026-12-31",
+    "cash": 1708565.23,
     "holdings_value": 28534425.0,
-    "total_nav": 30206090.23,
-    "after_tax_nav": 30206090.23,
+    "total_nav": 30242990.23,
+    "after_tax_nav": 30242990.23,
     "estimated_isa_tax": 0.0,
-    "daily_return_pct": -0.36,
-    "cumulative_return_pct": 0.69,
+    "daily_return_pct": 0.0,
+    "cumulative_return_pct": 0.81,
     "mdd_pct": -0.36,
-    "benchmark_nav": 29959311.78,
-    "benchmark_return_pct": -0.14,
-    "alpha_pct": 0.82,
-    "leveraged_weight": 0.0977,
-    "defensive_weight": 0.2397,
-    "kr_sector_weight": 0.1854,
+    "benchmark_nav": 30001650.25,
+    "benchmark_return_pct": 0.01,
+    "alpha_pct": 0.8,
+    "leveraged_weight": 0.0975,
+    "defensive_weight": 0.2407,
+    "kr_sector_weight": 0.1851,
     "regime": "ROTATION",
-    "created_at": "2026-12-30T08:51:48+00:00"
+    "created_at": "2026-12-31T06:50:03+00:00"
   },
   "latest_regime": {
-    "run_date": "2026-12-30",
+    "run_date": "2026-12-31",
     "regime": "ROTATION",
     "glide_month": 1,
     "glide_label": "공격·수익 추구기 (1-12개월차)",
-    "vix": 15.55,
+    "vix": 16.82,
     "spx_above_ma20": true,
     "spx_above_ma60": false,
     "ndx_above_ma60": false,
-    "commodity_momentum": -2.84,
+    "commodity_momentum": 0.47,
     "max_leveraged_weight": 0.15,
     "max_equity_weight": 0.78,
     "allow_inverse": false,
-    "rationale": "VIX 15.6 (5D -8.5%) | S&P500 MA20 상회 / MA60 하회 (20D +0.7%) | NASDAQ100 MA60 하회 | 원자재(WTI·구리·금) 20D 평균 -2.8% | 판정: 박스권·섹터 순환 국면(ROTATION) — 레버리지 축소, 근본 업황 우위 섹터 선별",
-    "created_at": "2026-12-30T08:49:04+00:00",
+    "rationale": "VIX 16.8 (5D -3.0%) | S&P500 MA20 상회 / MA60 하회 (20D -1.0%) | NASDAQ100 MA60 하회 | 원자재(WTI·구리·금) 20D 평균 +0.5% | 판정: 박스권·섹터 순환 국면(ROTATION) — 레버리지 축소, 근본 업황 우위 섹터 선별",
+    "created_at": "2026-12-31T06:46:58+00:00",
     "min_defensive_weight": 0.22
   },
   "latest_diagnosis": {
-    "run_date": "2026-12-30",
+    "run_date": "2026-12-31",
     "regime": "ROTATION",
-    "market_diagnosis": "현재 시장은 VIX 15.55 및 하이일드 신용스프레드 3.52%p로 신용·변동성 환경이 안정적이나, 미국 인플레이션 3.7% 고착화와 미 10년물 국채금리 5.06% 상승 부담 속에 S&P500과 나스닥100 모두 60일선을 하회하는 박스권·섹터 순환(ROTATION) 국면입니다. 업황 면에서는 5대 빅테크의 대규모 AI 설비투자 확대와 2027년 전력망 병목 지속, 한국 LNG선 수주 우위(65척 대 22척) 및 BDI 2년 연속 상승이 AI 전력 인프라와 조선 섹터의 압도적 주도력을 견인하는 반면, 미국의 대중 AI GPU 원격 접근 규제와 2027년 메모리 가격 둔화·낸드 하락 전망이 반도체(SOX 5D -4.85%)의 하방 압력으로 작용하고 있습니다. 드럭켄밀러와 빌 애크먼이 핵심 AI 종목 익스포저를 유지·확대하는 가운데 젠슨 황과 워런 버핏·레이 달리오는 지정학 규제와 부채·변동성 리스크에 신중한 스탠스를 보이고 있어 종목·섹터 선별의 중요성이 더욱 커졌습니다. 현 포트폴리오는 주도주 상위권인 한·미 AI 전력 인프라, 조선, 미국 대형 성장주 코어와 24.0%의 방어 자산(CD금리·금·현금)을 균형 있게 배치해 벤치마크 대비 +0.82%p 알파를 기록 중이므로, 과잉 매매를 지양하고 기존 포지션을 유지하며 60일선 돌파 및 금리 안정 여부를 추적합니다.",
+    "market_diagnosis": "오늘 시장은 S&P500(7,331.44)과 나스닥100(27,555.18)이 20일선은 지지하되 60일선을 하회하는 박스권 순환(ROTATION) 국면 속에서, 미 10년물 금리 5.06%와 달러인덱스 107.03의 고금리·강달러 부담이 기술주와 금 가격을 단기 압박하는 흐름입니다. 다만 하이일드 스프레드(3.51%p)와 VIX(16.82)가 안정 구간을 유지하는 가운데, 글로벌 5대 빅테크의 2027년 1.2조 달러 AI CAPEX 전망과 전력망 병목 지속이 미국·한국 AI 전력 인프라(주도주 1·4위) 및 한국 LNG 조선(주도주 3위)의 압도적 상대강도를 견인하고 있습니다. 반면 반도체는 2027년 1분기 D램 상승 둔화·낸드 하락 전환 우려와 수출 통제 이슈가 겹치며 캐시 우드의 엔비디아 지분 절반 매도, 하워드 막스 관점의 마이크론 경계론 등 투자자 시그널도 AI 인프라·소프트웨어(드러켄밀러·애크먼·머스크)와 메모리·칩 간 극명한 차별화를 보입니다. 현재 포트폴리오는 주도주 1·3·4·5·6위를 이미 선점하고 방어 비중 24.1%(한도 22% 이상)와 레버리지 9.8%(한도 15% 이하)를 균형 있게 유지하며 벤치마크 대비 +0.80%p 알파를 기록 중이므로, 불필요한 과잉 매매 없이 전 종목 보유 관망으로 규율을 지킵니다.",
     "llm_provider": "agy:gemini-4-neon-high"
   },
   "positions": [
@@ -123,7 +124,7 @@
       "avg_price": 14757.53,
       "peak_price": 15075.0,
       "price": 14965.0,
-      "price_date": "2026-12-30",
+      "price_date": "2026-12-31",
       "price_is_stale": false,
       "change_1d_pct": -0.73,
       "market_value": 4863625.0,
@@ -131,9 +132,9 @@
       "unrealized_pnl": 67427.75,
       "return_pct": 1.41,
       "drawdown_from_peak_pct": -0.73,
-      "weight": 0.161,
+      "weight": 0.1608,
       "opened_date": "2026-12-28",
-      "holding_days": 2,
+      "holding_days": 3,
       "category": "US_AI_POWER",
       "theme": "ai_power",
       "region": "US",
@@ -213,7 +214,7 @@
         "updated_at": "2026-12-30T08:46:40+00:00"
       },
       "thesis_review": {
-        "comment": "글로벌 전력망 ETF(GRID 160.55)가 20일선(157.85)을 상회하고 있으며, 5대 빅테크 CAPEX 확대와 2027년 전력망 병목 지속 팩트에 힘입어 주도주 레이더 4위(20D +6.02%, RS +5.36%p)를 유지 중입니다.",
+        "comment": "글로벌 전력망 ETF(GRID 159.59)가 20일선(157.77)을 상회 중이며, 2027년 1.2조 달러 AI CAPEX와 전력 수급 병목 지속 팩트가 구조적 성장 근거를 재확인해 주었습니다. 주도주 4위(20D RS +7.0%p) 모멘텀이 견조해 핵심 비중(16.1%)을 유지합니다.",
         "status": "intact",
         "ticker": "487230.KS"
       }
@@ -225,7 +226,7 @@
       "avg_price": 24580.88,
       "peak_price": 24560.0,
       "price": 24510.0,
-      "price_date": "2026-12-30",
+      "price_date": "2026-12-31",
       "price_is_stale": false,
       "change_1d_pct": -0.06,
       "market_value": 4779450.0,
@@ -233,9 +234,9 @@
       "unrealized_pnl": -13821.6,
       "return_pct": -0.29,
       "drawdown_from_peak_pct": -0.2,
-      "weight": 0.1582,
+      "weight": 0.158,
       "opened_date": "2026-12-28",
-      "holding_days": 2,
+      "holding_days": 3,
       "category": "US_CORE",
       "theme": "us_broad",
       "region": "US",
@@ -315,7 +316,7 @@
         "updated_at": "2026-12-30T08:46:40+00:00"
       },
       "thesis_review": {
-        "comment": "S&P500(7,393.40)이 20일선(7,249.90)을 안정적으로 상회하고 있으며, VIX 15.55 및 하이일드 스프레드 3.52%p, 장단기 금리차 +0.19%p 등 핵심 거시·신용 펀더멘털이 건전해 코어 보유 근거가 유효합니다.",
+        "comment": "S&P500(7,331.44)이 20일선(7,246.26)을 안정적으로 상회하고 있으며, VIX(16.82)와 하이일드 스프레드(3.51%p), 장단기 금리차(+0.23%p) 모두 건전해 무효화 조건에 해당하지 않습니다. 코어 비중(15.8%)을 그대로 유지합니다.",
         "status": "intact",
         "ticker": "360750.KS"
       }
@@ -327,7 +328,7 @@
       "avg_price": 164464.68,
       "peak_price": 164560.0,
       "price": 164560.0,
-      "price_date": "2026-12-30",
+      "price_date": "2026-12-31",
       "price_is_stale": false,
       "change_1d_pct": 0.07,
       "market_value": 4772240.0,
@@ -335,9 +336,9 @@
       "unrealized_pnl": 2764.28,
       "return_pct": 0.06,
       "drawdown_from_peak_pct": 0.0,
-      "weight": 0.158,
+      "weight": 0.1578,
       "opened_date": "2026-12-28",
-      "holding_days": 2,
+      "holding_days": 3,
       "category": "US_GROWTH",
       "theme": "us_tech",
       "region": "US",
@@ -417,7 +418,7 @@
         "updated_at": "2026-12-30T08:46:40+00:00"
       },
       "thesis_review": {
-        "comment": "나스닥100(27,755.77)이 20일선(27,091.48) 위에서 20일 +2.55% 흐름을 유지 중이며, 5대 빅테크 AI 설비투자가 S&P500 나머지 합산을 상회한다는 팩트와 메타(20D +13.99%) 강세가 플랫폼 중심 AI 성장 논리를 뒷받침합니다.",
+        "comment": "나스닥100(27,555.18)이 20일선(27,093.05) 위를 방어하고 있으며, 글로벌 5대 빅테크의 2027년 1.2조 달러 AI CAPEX 전망(FT)으로 핵심 투자 논리가 오히려 강화되었습니다. 반도체 약세에도 메타(+8.8%/20D) 등 플랫폼 대형주와 AI 인프라가 하방을 지지하므로 보유를 유지합니다.",
         "status": "intact",
         "ticker": "133690.KS"
       }
@@ -429,7 +430,7 @@
       "avg_price": 1076899.63,
       "peak_price": 1075985.0,
       "price": 1073735.0,
-      "price_date": "2026-12-30",
+      "price_date": "2026-12-31",
       "price_is_stale": false,
       "change_1d_pct": 0.01,
       "market_value": 3221205.0,
@@ -437,9 +438,9 @@
       "unrealized_pnl": -9493.89,
       "return_pct": -0.29,
       "drawdown_from_peak_pct": -0.21,
-      "weight": 0.1066,
+      "weight": 0.1065,
       "opened_date": "2026-12-28",
-      "holding_days": 2,
+      "holding_days": 3,
       "category": "CASH_PARKING",
       "theme": "cash_parking",
       "region": "KR",
@@ -519,7 +520,7 @@
         "updated_at": "2026-12-30T08:46:40+00:00"
       },
       "thesis_review": {
-        "comment": "미국 인플레이션 3.7% 고착화와 미 10년물 금리 5.06% 상승으로 미국 30년 국채 ETF(453850.KS, 20D -1.63%)가 부진한 가운데, 장기채 금리 변동성을 회피하며 ROTATION 국면 대기 유동성 역할을 충실히 수행 중입니다.",
+        "comment": "시장이 ROTATION 국면에 머무르고 있고 미 10년물 국채금리가 5.06%(기준금리 4.14%)로 고금리 구간에 고착되어 있어 장기채 변동성을 피하는 파킹 자산 역할이 완벽히 유효합니다. 방어 비중(24.1%) 확보 차원에서 유지합니다.",
         "status": "intact",
         "ticker": "459580.KS"
       }
@@ -531,7 +532,7 @@
       "avg_price": 27223.12,
       "peak_price": 28795.0,
       "price": 28350.0,
-      "price_date": "2026-12-30",
+      "price_date": "2026-12-31",
       "price_is_stale": false,
       "change_1d_pct": -1.55,
       "market_value": 3118500.0,
@@ -539,9 +540,9 @@
       "unrealized_pnl": 123956.8,
       "return_pct": 4.14,
       "drawdown_from_peak_pct": -1.55,
-      "weight": 0.1032,
+      "weight": 0.1031,
       "opened_date": "2026-12-28",
-      "holding_days": 2,
+      "holding_days": 3,
       "category": "KR_SECTOR",
       "theme": "kr_power",
       "region": "KR",
@@ -621,7 +622,7 @@
         "updated_at": "2026-12-30T08:46:40+00:00"
       },
       "thesis_review": {
-        "comment": "LS일렉트릭 미국 블룸에너지 수주 5억 달러 돌파 및 2027년 전력 병목 지속 팩트를 바탕으로 주도주 레이더 1위(20D +13.74%, RS +13.08%p)와 수익률 +4.14%를 기록하며 매수 근거가 매우 견고합니다.",
+        "comment": "주도주 레이더 1위(20D +13.74%, RS +14.72%p)를 유지 중이며, AI 데이터센터발 전력기기 수출 확대에 따른 한국 전기산업 2027년 215억 달러 도전 및 전력 병목 지속 팩트가 실적 가시성을 강하게 뒷받침합니다. 수익률 +4.14%로 추세가 매우 강해 보유를 지속합니다.",
         "status": "intact",
         "ticker": "487240.KS"
       }
@@ -633,7 +634,7 @@
       "avg_price": 31977.16,
       "peak_price": 31950.0,
       "price": 31720.0,
-      "price_date": "2026-12-30",
+      "price_date": "2026-12-31",
       "price_is_stale": false,
       "change_1d_pct": -0.24,
       "market_value": 2949960.0,
@@ -641,9 +642,9 @@
       "unrealized_pnl": -23915.88,
       "return_pct": -0.8,
       "drawdown_from_peak_pct": -0.72,
-      "weight": 0.0977,
+      "weight": 0.0975,
       "opened_date": "2026-12-28",
-      "holding_days": 2,
+      "holding_days": 3,
       "category": "US_LEVERAGED",
       "theme": "us_tech_2x",
       "region": "US",
@@ -723,7 +724,7 @@
         "updated_at": "2026-12-30T08:46:40+00:00"
       },
       "thesis_review": {
-        "comment": "반도체 약세와 미 10년물 금리 5.06% 상승으로 단기 숨 고르기(-0.80%)가 나타났으나 VIX 15.55, 나스닥100 20일선 상회, 금리 5.25% 하회 등 무효화 조건과 거리가 멀고 비중도 9.77%(한도 15%)로 절제되어 있어 유지합니다.",
+        "comment": "VIX가 1일 +8.17% 반등한 16.82를 기록하고 SOX(-1.49%)가 단기 부진하나, 나스닥100 20일선 상회·VIX 20 미만·미 10년물 금리 5.06%(기준 5.25% 미만) 등 모든 무효화 조건이 미충족 상태입니다. ROTATION 레버리지 한도(15%) 대비 절제된 비중(9.75%)이므로 추격 매수 없이 보유 관망합니다.",
         "status": "intact",
         "ticker": "418660.KS"
       }
@@ -735,7 +736,7 @@
       "avg_price": 18775.95,
       "peak_price": 19535.0,
       "price": 19535.0,
-      "price_date": "2026-12-30",
+      "price_date": "2026-12-31",
       "price_is_stale": false,
       "change_1d_pct": 0.54,
       "market_value": 2480945.0,
@@ -743,9 +744,9 @@
       "unrealized_pnl": 96399.35,
       "return_pct": 4.04,
       "drawdown_from_peak_pct": 0.0,
-      "weight": 0.0821,
+      "weight": 0.082,
       "opened_date": "2026-12-28",
-      "holding_days": 2,
+      "holding_days": 3,
       "category": "KR_SECTOR",
       "theme": "shipbuilding",
       "region": "KR",
@@ -825,7 +826,7 @@
         "updated_at": "2026-12-30T08:46:40+00:00"
       },
       "thesis_review": {
-        "comment": "발틱건화물운임지수 ETF(BDRY)가 15.40(1D +6.87%, 20D +18.37%)으로 60일선(13.36)을 크게 상회했고 BDI 2년 연속 상승 및 한국 LNG선 수주 우위(65척 대 22척)가 확인되며 주도주 3위(+4.04%)로 추세가 강화되고 있습니다.",
+        "comment": "발틱건화물운임지수 ETF(BDRY 15.50, 20D +18.23%)가 60일선(13.38)을 크게 상회하고, BDI 2년 연속 연간 상승 및 LNG선 한국 65척 대 중국 22척 압도적 수주 우위 팩트가 확인되었습니다. 주도주 3위(+4.04%) 강세 흐름이 유효하므로 그대로 보유합니다.",
         "status": "intact",
         "ticker": "466920.KS"
       }
@@ -837,7 +838,7 @@
       "avg_price": 21688.42,
       "peak_price": 21670.0,
       "price": 21350.0,
-      "price_date": "2026-12-30",
+      "price_date": "2026-12-31",
       "price_is_stale": false,
       "change_1d_pct": -1.36,
       "market_value": 2348500.0,
@@ -847,7 +848,7 @@
       "drawdown_from_peak_pct": -1.48,
       "weight": 0.0777,
       "opened_date": "2026-12-28",
-      "holding_days": 2,
+      "holding_days": 3,
       "category": "COMMODITY_GOLD",
       "theme": "gold",
       "region": "GLOBAL",
@@ -914,7 +915,7 @@
         "updated_at": "2026-12-30T08:46:40+00:00"
       },
       "thesis_review": {
-        "comment": "달러인덱스(106.81) 강세와 미 10년물 금리 5.06% 상승 여파로 금 선물(3,564.20)이 20일·60일선을 하회하며 단기 모멘텀이 둔화되었으나, 무효화 기준선(3,450달러) 위에서 인플레이션 3.7% 및 재정·부채 리스크 헤지 역할을 유지하므로 추가 매수 없이 보유 관찰합니다.",
+        "comment": "달러인덱스 강세(107.03)와 미 국채금리 상승(5.06%)이 단기 하방 압력으로 작용하며 국내 금현물 ETF가 20일선 하회(-1.56%, RSI 34.55)로 단기 약화 흐름을 보이고 있습니다. 다만 야간 금 선물이 3,576.10달러(+1.20%)로 반등해 무효화 기준(3,450달러)을 상회하고 있고 인플레이션·달러 가치 희석 경계도 잔존하므로 저점 매도 없이 3,450달러 지지 여부를 추적하며 보유합니다.",
         "status": "weakening",
         "ticker": "411060.KS"
       }
@@ -923,23 +924,23 @@
   "allocation": {
     "leveraged": {
       "value": 2949960.0,
-      "weight": 0.0977
+      "weight": 0.0975
     },
     "defensive": {
       "value": 5569705.0,
-      "weight": 0.1844
+      "weight": 0.1842
     },
     "kr_sector": {
       "value": 5599445.0,
-      "weight": 0.1854
+      "weight": 0.1851
     },
     "core": {
       "value": 14415315.0,
-      "weight": 0.4772
+      "weight": 0.4766
     },
     "cash": {
-      "value": 1671665.23,
-      "weight": 0.0553
+      "value": 1708565.23,
+      "weight": 0.0565
     }
   },
   "limits": {
@@ -952,20 +953,20 @@
   "active_theses_count": 8,
   "counts": {
     "trades_total": 8,
-    "runs_total": 3,
-    "nav_days": 3
+    "runs_total": 4,
+    "nav_days": 4
   },
   "latest_run": {
-    "run_id": "run-20261230-d6fe98",
-    "run_date": "2026-12-30",
+    "run_id": "run-20261231-99ce1b",
+    "run_date": "2026-12-31",
     "mode": "daily",
-    "is_trading_day": true,
-    "holiday_reason": "개장일",
-    "regime": "ROTATION",
-    "llm_provider": "agy:gemini-4-neon-high",
-    "status": "completed",
-    "created_at": "2026-12-30T08:49:04+00:00",
-    "finished_at": "2026-12-30T08:51:49+00:00"
+    "is_trading_day": false,
+    "holiday_reason": "연말 휴장일(KRX)",
+    "regime": null,
+    "llm_provider": null,
+    "status": "running",
+    "created_at": "2026-12-31T06:46:30+00:00",
+    "finished_at": null
   },
   "benchmark": {
     "name": "ISA 헌법 벤치마크 (S&P500 70% + PLUS 고배당주 30%)",
@@ -983,16 +984,16 @@
     ]
   },
   "glide_path": {
-    "today": "2026-12-30",
+    "today": "2026-12-31",
     "start_date": "2026-12-28",
     "end_date": "2028-04-28",
     "horizon_months": 16,
     "status": "active",
     "current_month": 1,
-    "progress_pct": 0.41,
-    "elapsed_days": 2,
+    "progress_pct": 0.62,
+    "elapsed_days": 3,
     "total_days": 487,
-    "days_remaining": 485,
+    "days_remaining": 484,
     "days_to_start": null,
     "current_phase": {
       "from_month": 1,

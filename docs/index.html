@@ -938,6 +938,7 @@ function renderKpis() {
       '<div><dt>벤치마크 수익률</dt><dd>' + delta(k.benchmark_return_pct) + '</dd></div>' +
       '<div><dt>최대 낙폭 (MDD)</dt><dd class="' + (num(k.mdd_pct) !== null && k.mdd_pct < -0.005 ? 'down' : '') + '">' + pct(k.mdd_pct) + '</dd></div>' +
       '<div><dt>실현 손익 누계</dt><dd>' + deltaKrw(acct.realized_pnl_total) + '</dd></div>' +
+      '<div><dt>분배금 누계</dt><dd>' + deltaKrw(acct.distributions_total) + '</dd></div>' +
       '<div><dt>누적 수수료</dt><dd>' + krw(acct.total_commission) + '</dd></div>' +
     '</dl>' +
     '<div class="kpi-foot">' + esc((s.benchmark && s.benchmark.name) || '') + '</div>' +

@@ -1,0 +1,296 @@
+{
+  "date": "2026-12-31",
+  "available_dates": [
+    "2026-12-31",
+    "2026-12-30",
+    "2026-12-29",
+    "2026-12-28"
+  ],
+  "count": 10,
+  "items": [
+    {
+      "id": 21,
+      "run_date": "2026-12-31",
+      "investor_id": "druckenmiller",
+      "investor_name": "Stanley Druckenmiller",
+      "stance": "bullish",
+      "summary": "과거 AI 혁명 초기에 매도했던 팔란티어(Palantir) 주식을 최근 다시 매수하며 AI 소프트웨어 익스포저를 복원함.",
+      "source_title": "Stanley Druckenmiller Dumped Palantir Stock Earlier in the Artificial Intelligence (AI) Revolution. Here's Why He Just Bought It Back. - Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQeGU1c0J5aDZrVFdQckxoM0JPeDRFNmpDS3EyN0FjbVhiRFdJS3V5bmlNbnYtQmxVeEd6OFUybzNLZ3NkWVF6SzFDbUVDSndzTWNwM0ZWZnQtVVl1TXA1cy1jZlJtQ2YwZ05aT1BRc1JZdnVXMDFDVmsyY2l4VGdjRFI2T3lvNWRmZm4zTXpMOWdkTFhmOTdIRFZFZnl0eU9UUFZZTmExeXU0N0ly?oc=5",
+      "published_at": "2026-12-24T18:20:02+00:00",
+      "weight": 1.0,
+      "created_at": "2026-12-31T06:48:53+00:00",
+      "sectors": [
+        "bigtech_ai"
+      ],
+      "sector_labels": [
+        "미국 빅테크 · AI CAPEX · 클라우드"
+      ],
+      "profile": {
+        "role": "매크로 전설 · Duquesne Family Office",
+        "focus": [
+          "macro_us",
+          "bigtech_ai",
+          "commodities"
+        ],
+        "config_weight": 1.0
+      }
+    },
+    {
+      "id": 22,
+      "run_date": "2026-12-31",
+      "investor_id": "druckenmiller",
+      "investor_name": "Stanley Druckenmiller",
+      "stance": "bearish",
+      "summary": "펀드에서 약 140만 주를 매도하며 미국 주요 항공사 2곳에서 완전히 철수함.",
+      "source_title": "Billionaire Stanley Druckenmiller's Fund Dumped Nearly 1.4 Million Shares and Walked Away From 2 Major U.S. Airlines - 24/7 Wall St.",
+      "source_url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNZHNHTnNPeURmSy1WZllxZFVXLThFUk1OMkFjOHR0enRET2dJVEtqd1g4REN2eVNzVWJCLU5PbHhReklRWEgzbE9yWk90MTUxNG1IdUZid2V3aXlYM1k4b05VcDEtNTdfZzRxWlVMRVBzbHpjQVpya3N3bVFGYkVIOGV1b3RkME11ZkxVay1lUFpFakxkTGQzWXl2SzRmeFUxZFEwVWRxLVR1V3huQlR4dFdwdjZscF9RUHAzNWt4RFl2VmNUcDNEMlBiSmh5T3B2aTY4TTlLVi01QnlEaTVub25TbS1jVERmRUZWU040RQ?oc=5",
+      "published_at": "2026-12-26T19:34:00+00:00",
+      "weight": 1.0,
+      "created_at": "2026-12-31T06:48:53+00:00",
+      "sectors": [
+        "macro_us"
+      ],
+      "sector_labels": [
+        "거시경제 · 금리 · 유동성"
+      ],
+      "profile": {
+        "role": "매크로 전설 · Duquesne Family Office",
+        "focus": [
+          "macro_us",
+          "bigtech_ai",
+          "commodities"
+        ],
+        "config_weight": 1.0
+      }
+    },
+    {
+      "id": 23,
+      "run_date": "2026-12-31",
+      "investor_id": "howard_marks",
+      "investor_name": "Howard Marks",
+      "stance": "cautious",
+      "summary": "하워드 막스의 시장 사이클 원칙 관점에서 마이크론(Micron) 주가가 850달러를 상회하는 구간에서는 일부 차익 실현을 검토할 시그널로 해석됨.",
+      "source_title": "Sell Micron Above $850: Howard Marks’ Cycle Rule Reveals the One Clue Telling Income-Minded Readers to Lock In Partial Gains - 24/7 Wall St.",
+      "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxON1NHeFh6RURRZ3pMYWlsRHA5QUhBVWx3NHFyR2ZtRGJrSXNza1FUNzRQLXl0N1FQblJ3T2hJVG0tWjdoOWluVUw1NFYwRF93aFB1QkVzZWdxYjRUOEJONm1UQmxaY1dDUV9VVkpUQnpuMWdSOGdPb0J4U3M4dURUWDNHd1BUSTRucHhwREpqRGIzYnFUTkJqZGkyRG9YMFhKREtWT0FTTzd3RWJId0xMRy1Lbi1TSlUwM3g3cU5JZFpEajhfb0VLV1NEc0hYSGZFdmlVZVpRR0ZtOGlVWTBnNUYzWGhrQUN1OWR6SXR5TmxqZ2UxVzBNMQ?oc=5",
+      "published_at": "2026-12-30T17:45:00+00:00",
+      "weight": 0.95,
+      "created_at": "2026-12-31T06:48:53+00:00",
+      "sectors": [
+        "semiconductor",
+        "macro_us"
+      ],
+      "sector_labels": [
+        "반도체 · D램/낸드 가격 · HBM · 수출",
+        "거시경제 · 금리 · 유동성"
+      ],
+      "profile": {
+        "role": "Oaktree Capital · 시장 사이클·신용 리스크 대가",
+        "focus": [
+          "macro_us"
+        ],
+        "config_weight": 0.95
+      }
+    },
+    {
+      "id": 28,
+      "run_date": "2026-12-31",
+      "investor_id": "jensen_huang",
+      "investor_name": "Jensen Huang",
+      "stance": "bullish",
+      "summary": "엔비디아 차세대 루빈(Rubin) 아키텍처가 AI 토큰 비용을 최대 10배 절감할 수 있음을 강조하는 동시에 경쟁사들의 추격도 부각됨.",
+      "source_title": "Nvidia Rubin: Up to 10x Cheaper Tokens, Rivals Close In - shattered.io",
+      "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPajlfSjNrQ0VSVnVFQmNZSERvU2lwSmoyZng1ZUFTWnFUN013WEdVMy1aQmMybkdvSnlIcmIwUTlwdjhwNG5LdHJyQmQ0SlhZUjJDT0l6cXVzY1NNUHpUZUJleHFPZ0ZUNkdfMEdtX0dLckU3blN3bDk5OC1SWVJjWFhTM1Q2cUVHRUNkY25JYVdCZmk4NzVRYg?oc=5",
+      "published_at": "2026-12-27T08:03:45+00:00",
+      "weight": 0.95,
+      "created_at": "2026-12-31T06:48:53+00:00",
+      "sectors": [
+        "semiconductor",
+        "bigtech_ai"
+      ],
+      "sector_labels": [
+        "반도체 · D램/낸드 가격 · HBM · 수출",
+        "미국 빅테크 · AI CAPEX · 클라우드"
+      ],
+      "profile": {
+        "role": "NVIDIA CEO · AI 인프라·GPU/HBM 수요 최전선",
+        "focus": [
+          "semiconductor",
+          "bigtech_ai",
+          "power_energy"
+        ],
+        "config_weight": 0.95
+      }
+    },
+    {
+      "id": 24,
+      "run_date": "2026-12-31",
+      "investor_id": "ray_dalio",
+      "investor_name": "Ray Dalio",
+      "stance": "cautious",
+      "summary": "미국이 부채 자체는 상환하겠으나 상환에 사용되는 달러의 실질 가치는 하락할 것이라고 경고함.",
+      "source_title": "Ray Dalio Says America Will Pay Its Debts but the Dollars It Pays With Will Be Worth Less - 24/7 Wall St.",
+      "source_url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQbmstNzVTeURvUG5HdU5fS3Y2bTRiekYyanZ6SU5SV2xRbnBSdTJSYzdiakEyZkZ1Qm1XOXMta05BYi1wbFcwSGpUb2xwYmZXTGdHUzM1aE9vUTJQdHItMEh3bXhxNG41b3cwOVBUcVlmUXZ6T1ZyVndTZVFES29zTUNXcjdRT2dwaUxpMFFoVFdoQmktX1BRVjRoQUhieWRfNFVtSHZwYkFfRUw1MVpEUEJ4dzhBNzNzUUxoRUxGRV9ZdlMwelBaYWh6aWZ3Zw?oc=5",
+      "published_at": "2026-12-30T22:07:00+00:00",
+      "weight": 0.9,
+      "created_at": "2026-12-31T06:48:53+00:00",
+      "sectors": [
+        "macro_us",
+        "commodities"
+      ],
+      "sector_labels": [
+        "거시경제 · 금리 · 유동성",
+        "원자재 · 원유 · 구리 · 금 · 천연가스"
+      ],
+      "profile": {
+        "role": "Bridgewater 창립자 · 부채·금리·금·지정학 사이클",
+        "focus": [
+          "macro_us",
+          "commodities",
+          "defense_geopolitics"
+        ],
+        "config_weight": 0.9
+      }
+    },
+    {
+      "id": 25,
+      "run_date": "2026-12-31",
+      "investor_id": "buffett_berkshire",
+      "investor_name": "Warren Buffett / Berkshire Hathaway",
+      "stance": "bullish",
+      "summary": "버크셔 해서웨이가 지난 분기 Bending Spoons 지분을 6억 달러 규모로 매입했으며, 9월 30일 이후 28% 상승함.",
+      "source_title": "Warren Buffett’s Berkshire Hathaway Bought $600 Million of Bending Spoons Last Quarter. It’s Up 28% Since Sept. 30 - Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPRjZFaGw0SXJtQk00dHBialBKdlJLa01KVzZ6S1F4S015RmZVQlM4RGZoMXJkREE2ajVOV1VfTUVBNTA0S3VnREhfd2w0NmZfODVHei1nOFZPXzltSXZWX2hmYjRYYTBtSUxObTJNTE40LW5iQkpnVmJSWkZBYURWWEgtRUFhdEFzNEhiYnI4SXBFcE80RkFYeWFsejRVREc0ZkNnZ2pickg?oc=5",
+      "published_at": "2026-12-30T13:22:21+00:00",
+      "weight": 0.9,
+      "created_at": "2026-12-31T06:48:53+00:00",
+      "sectors": [
+        "macro_us"
+      ],
+      "sector_labels": [
+        "거시경제 · 금리 · 유동성"
+      ],
+      "profile": {
+        "role": "버크셔 해서웨이 · 현금 비중 · 밸류에이션 신호",
+        "focus": [
+          "macro_us",
+          "commodities"
+        ],
+        "config_weight": 0.9
+      }
+    },
+    {
+      "id": 26,
+      "run_date": "2026-12-31",
+      "investor_id": "bill_ackman",
+      "investor_name": "Bill Ackman",
+      "stance": "bullish",
+      "summary": "2개 핵심 AI 종목에 총 42억 달러를 집중 투자하며 AI 관련주에 대한 강한 확신을 유지함.",
+      "source_title": "Billionaire Bill Ackman Has $4.2 Billion Invested in These 2 No-Brainer Artificial Intelligence (AI) Stocks - The Motley Fool",
+      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPTmNZckZJQ05aRUFFT0JPTzlvUjdwWE1NeS1uckVweDlnTEk4X20zSGhscDFJa1lLWEdZS2lhcXlIX3hlcTBVSVpkLVlYN185SE5EcVNNZXhlWXFlWlRVd0xGY2JhSU9FdVluelAwNWlHaE82cXFxcEs4WDRocVdGVXhJNGZKcDZVaV92YlFJazd2X0NYT1dWYm01d0pYLXAzdzVBeGF5a09GVFJrRE51UnhDZzZLckVBTUdVZmo1TktxbTBrVkFQYnJqQnNrOFFwVFNWanBiZzRzRmg3WkVQU01VR1k?oc=5",
+      "published_at": "2026-12-24T14:00:02+00:00",
+      "weight": 0.8,
+      "created_at": "2026-12-31T06:48:53+00:00",
+      "sectors": [
+        "bigtech_ai"
+      ],
+      "sector_labels": [
+        "미국 빅테크 · AI CAPEX · 클라우드"
+      ],
+      "profile": {
+        "role": "Pershing Square · 매크로·금리·대형주",
+        "focus": [
+          "macro_us",
+          "bigtech_ai"
+        ],
+        "config_weight": 0.8
+      }
+    },
+    {
+      "id": 29,
+      "run_date": "2026-12-31",
+      "investor_id": "elon_musk",
+      "investor_name": "Elon Musk",
+      "stance": "bullish",
+      "summary": "SpaceX가 현재 120만 개 이상의 엔비디아 AI 칩을 가동 중이라고 밝히며 초대규모 AI 컴퓨팅 인프라 수요를 확인함.",
+      "source_title": "SpaceX Now Has Over 1.2 Million Nvidia AI Chips Running, According to Musk - Tesla North",
+      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNcTgwVnVLMm9sLUltVGZscmFaRGNVcTlZZHQ2aDF2Uldhb09zOHMwUTdTdndxTzhQbk91U2RfaWUwbXFwSzFCWVQ1TUVpNnAtd0Y2SGx3TnJwbmw1Q2FsMmE3RTZsRUFxazlzRTRqU1RYQ3d2UVdocWpGeVFwNk11Q25LVS1RbUt2?oc=5",
+      "published_at": "2026-12-30T17:45:35+00:00",
+      "weight": 0.75,
+      "created_at": "2026-12-31T06:48:53+00:00",
+      "sectors": [
+        "bigtech_ai",
+        "semiconductor"
+      ],
+      "sector_labels": [
+        "미국 빅테크 · AI CAPEX · 클라우드",
+        "반도체 · D램/낸드 가격 · HBM · 수출"
+      ],
+      "profile": {
+        "role": "Tesla/xAI · AI 데이터센터 전력·로봇·시장 심리",
+        "focus": [
+          "bigtech_ai",
+          "power_energy"
+        ],
+        "config_weight": 0.75
+      }
+    },
+    {
+      "id": 30,
+      "run_date": "2026-12-31",
+      "investor_id": "tom_lee",
+      "investor_name": "Tom Lee",
+      "stance": "bullish",
+      "summary": "기술주 강세를 바탕으로 S&P 500 지수가 2027년 5월까지 8,500에 도달할 것이라는 강세 전망을 제시함.",
+      "source_title": "Tom Lee Bets On Tech To Power S&P 500 To 8,500 By May 2027 — Ryan Detrick Sees 3 Sectors Stealing The Spotlight - Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOTkFLTWgzV21VWm12MjJVT3AxMVdpTnVxbTdxdERPZUstYTVONWpNaWI4WVpkMFpRNUF4NlFGUl84NlpacXVpLXBkTE5Lbl9aeEFZcTVhcEoyeGtHdE5KVF9yX0h4ZURJS0VUOFJxZWhOV1hRaDNMdExEVC14VHl0dldDdFZybDhYd0VzUm9xV09MQQ?oc=5",
+      "published_at": "2026-12-31T03:24:00+00:00",
+      "weight": 0.7,
+      "created_at": "2026-12-31T06:48:53+00:00",
+      "sectors": [
+        "macro_us",
+        "bigtech_ai"
+      ],
+      "sector_labels": [
+        "거시경제 · 금리 · 유동성",
+        "미국 빅테크 · AI CAPEX · 클라우드"
+      ],
+      "profile": {
+        "role": "Fundstrat · 월가 모멘텀·리테일/기관 수급",
+        "focus": [
+          "macro_us",
+          "bigtech_ai"
+        ],
+        "config_weight": 0.7
+      }
+    },
+    {
+      "id": 27,
+      "run_date": "2026-12-31",
+      "investor_id": "cathie_wood",
+      "investor_name": "Cathie Wood",
+      "stance": "bearish",
+      "summary": "반도체 수출 통제 우려로 엔비디아 주가가 올해 25% 하락한 가운데, ARK 대표 펀드가 2주 만에 엔비디아 보유 지분의 약 절반을 매도함.",
+      "source_title": "Cathie Wood's Flagship ARK Fund Sold About Half Its NVIDIA Stake in Two Weeks. The Stock Is Down 25% This Year as Chip Export Fears Mount - 24/7 Wall St.",
+      "source_url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxPcHZkMDhYS3R3Sm5KN2lSQUtLU1I4czZIc3dGSlVtRFVGcURFbEIyZWZOc256MHppRVk5SzNrRHRSRzN2RDBTZE5CQW9lS2NKRS1rTXRlZHdtbUo0c1JlX2RmN3hQUVJoQThwOWZKN09yQW95WDhFMGQycmE1Zm5mTHpvdmE4UldmQ2lZZVhqN0FyS0pnajI3RDkyUFFEV2xFY3lnR3kwN1hvZEpaRWt4QjlkVzFvWVRrclhfZy1wZ1ZIN0NRNWxHZmloNXNBaS1QYXVnT3JURnRnLXY1VmpuVFlaWG42QUNZbnhHTTFIWFJkM0I4UC1zXzNvM1RvQ0NseV9YMjJsVDlQOG13TlVJMHRCQlBJZUpUa3dRVXh4SEFva1d6UEszS09WRTBicDdaYVhEZk03ajY?oc=5",
+      "published_at": "2026-12-28T16:03:00+00:00",
+      "weight": 0.65,
+      "created_at": "2026-12-31T06:48:53+00:00",
+      "sectors": [
+        "semiconductor",
+        "bigtech_ai"
+      ],
+      "sector_labels": [
+        "반도체 · D램/낸드 가격 · HBM · 수출",
+        "미국 빅테크 · AI CAPEX · 클라우드"
+      ],
+      "profile": {
+        "role": "ARK Invest · AI/혁신주 심리 지표",
+        "focus": [
+          "bigtech_ai"
+        ],
+        "config_weight": 0.65
+      }
+    }
+  ]
+}
