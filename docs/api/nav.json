@@ -1,7 +1,7 @@
 {
   "benchmark_name": "ISA 헌법 벤치마크 (S&P500 70% + PLUS 고배당주 30%)",
   "initial_capital": 30000000.0,
-  "count": 4,
+  "count": 5,
   "items": [
     {
       "nav_date": "2026-12-28",
@@ -78,6 +78,25 @@
       "kr_sector_weight": 0.1851,
       "regime": "ROTATION",
       "created_at": "2026-12-31T06:50:03+00:00"
+    },
+    {
+      "nav_date": "2027-01-01",
+      "cash": 1708565.23,
+      "holdings_value": 28534425.0,
+      "total_nav": 30242990.23,
+      "after_tax_nav": 30242990.23,
+      "estimated_isa_tax": 0.0,
+      "daily_return_pct": 0.0,
+      "cumulative_return_pct": 0.81,
+      "mdd_pct": -0.36,
+      "benchmark_nav": 30001650.25,
+      "benchmark_return_pct": 0.01,
+      "alpha_pct": 0.8,
+      "leveraged_weight": 0.0975,
+      "defensive_weight": 0.2407,
+      "kr_sector_weight": 0.1851,
+      "regime": "ROTATION",
+      "created_at": "2027-01-01T06:48:59+00:00"
     }
   ]
 }
