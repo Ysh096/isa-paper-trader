@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS account_state (
     benchmark_units_json TEXT NOT NULL,
     realized_pnl_total REAL NOT NULL DEFAULT 0.0,
     total_commission REAL NOT NULL DEFAULT 0.0,
+    distributions_total REAL NOT NULL DEFAULT 0.0,
     updated_at TEXT NOT NULL
 );
 
@@ -188,6 +189,20 @@ CREATE TABLE IF NOT EXISTS trades (
     created_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS distributions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ticker TEXT NOT NULL,
+    name TEXT NOT NULL,
+    ex_date TEXT NOT NULL,            -- 분배락일
+    amount_per_unit REAL NOT NULL,
+    close_price REAL NOT NULL,        -- 분배락일 종가 (벤치마크 재투자 단가)
+    quantity INTEGER NOT NULL,        -- 분배락 전일까지 보유한 수량
+    gross_amount REAL NOT NULL,
+    benchmark_units_added REAL NOT NULL DEFAULT 0.0,
+    created_at TEXT NOT NULL,
+    UNIQUE(ticker, ex_date)
+);
+
 CREATE TABLE IF NOT EXISTS daily_nav (
     nav_date TEXT PRIMARY KEY,
     cash REAL NOT NULL,
@@ -258,6 +273,8 @@ class Database:
             cols = {r[1] for r in conn.execute("PRAGMA table_info(account_state)").fetchall()}
             if cols and "emergency_cut_active" not in cols:
                 conn.execute("ALTER TABLE account_state ADD COLUMN emergency_cut_active INTEGER NOT NULL DEFAULT 0")
+            if cols and "distributions_total" not in cols:
+                conn.execute("ALTER TABLE account_state ADD COLUMN distributions_total REAL NOT NULL DEFAULT 0.0")
 
     def fetch_one(self, sql: str, params: tuple[Any, ...] = ()) -> dict[str, Any] | None:
         with self.connect() as conn:
@@ -291,6 +308,7 @@ class Database:
             "theses",
             "decisions",
             "trades",
+            "distributions",
             "daily_nav",
             "weekly_audits",
         ]

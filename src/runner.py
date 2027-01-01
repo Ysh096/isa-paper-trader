@@ -141,6 +141,12 @@ def execute_daily_cycle(
                     "errors": all_errors + [err_msg],
                 }
 
+            # 2-1) 분배금 반영 (분배락 가격 하락과 같은 날 현금·벤치마크에 반영)
+            new_distributions: list[dict[str, Any]] = []
+            if mode != "dry_run":
+                new_distributions = ledger.apply_distributions(context["market"].get("distributions") or [], run_iso)
+                state = ledger.ensure_initialized(prices)
+
             pre_metrics = ledger.compute_portfolio_metrics(state, positions, prices)
 
             # 3) 4대 국면 판정 & DB 기록
@@ -292,6 +298,7 @@ def execute_daily_cycle(
 
             # 9) 일일 시가평가(NAV) 기록
             nav = ledger.mark_to_market_and_record_nav(run_iso, prices, regime.regime)
+            nav["new_distributions"] = [d for d in new_distributions if d["gross_amount"] > 0]
             final_positions = ledger.get_positions()
             investor_signals = db.fetch_all(
                 "SELECT * FROM investor_signals WHERE run_date = ? ORDER BY weight DESC",

@@ -108,6 +108,22 @@ def _summarize_series(df: pd.DataFrame, symbol: str, name: str, kind: str) -> di
     }
 
 
+def _extract_distributions(df: pd.DataFrame, ticker: str, name: str) -> tuple[list[dict[str, Any]], list[str]]:
+    """일봉의 Dividends 열에서 분배락일·주당 분배금 추출 (종가의 30% 이상은 데이터 오류로 보고 제외)."""
+    out: list[dict[str, Any]] = []
+    errors: list[str] = []
+    if "Dividends" not in df.columns:
+        return out, errors
+    for idx, row in df[df["Dividends"].fillna(0.0) > 0].iterrows():
+        amount, close = float(row["Dividends"]), float(row["Close"])
+        ex_date = str(idx.date())
+        if close <= 0 or amount >= close * 0.3:
+            errors.append(f"distribution_suspect:{ticker}:{ex_date}:{amount}")
+            continue
+        out.append({"ticker": ticker, "name": name, "ex_date": ex_date, "amount_per_unit": amount, "close_price": close})
+    return out, errors
+
+
 def collect_market_prices(
     as_of: date | None = None,
     universe: dict[str, Any] | None = None,
@@ -140,6 +156,7 @@ def collect_market_prices(
                 group_by="ticker",
                 progress=False,
                 auto_adjust=False,
+                actions=True,
                 threads=False,
             )
             multi = isinstance(raw.columns, pd.MultiIndex)
@@ -188,10 +205,15 @@ def collect_market_prices(
 
     spx_20d = macro_snapshots.get("SP500", {}).get("change_20d_pct")
 
-    # ETF 스냅샷
+    # ETF 스냅샷 & 분배금
+    distributions: list[dict[str, Any]] = []
     for e in etf_defs:
         ticker = e["ticker"]
         df = frames.get(ticker)
+        if df is not None:
+            dists, dist_errs = _extract_distributions(df, ticker, e["name"])
+            distributions.extend(dists)
+            errors.extend(dist_errs)
         snap = _summarize_series(df, ticker, e["name"], "etf") if df is not None else None
         if snap is None and as_of is None:
             fb_price = _naver_krx_price_fallback(e["code"])
@@ -229,5 +251,6 @@ def collect_market_prices(
         "etfs": etf_snapshots,
         "macros": macro_snapshots,
         "prices": prices,
+        "distributions": distributions,
         "errors": errors,
     }

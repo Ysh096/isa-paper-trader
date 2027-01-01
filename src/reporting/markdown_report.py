@@ -41,6 +41,8 @@ def write_daily_markdown_report(
         f"| 총 평가자산 (세전) | **{int(nav['total_nav']):,}원** |",
         f"| 추정 ISA 세후 자산 | **{int(nav['after_tax_nav']):,}원** (추정세금 {int(nav['estimated_isa_tax']):,}원) |",
         f"| 보유 현금 | {int(nav['cash']):,}원 |",
+        f"| 분배금 누계 (오늘 반영) | {int(nav.get('distributions_total', 0)):,}원 "
+        f"({int(sum(d['gross_amount'] for d in nav.get('new_distributions', []))):+,}원) |",
         f"| 일간 / 누적 수익률 | **{nav.get('daily_return_pct', 0.0):+.2f}%** / **{nav['cumulative_return_pct']:+.2f}%** |",
         f"| 벤치마크 수익률 (S&P 70 + 고배당 30) | {nav['benchmark_return_pct']:+.2f}% |",
         f"| 벤치마크 대비 알파 | **{nav['alpha_pct']:+.2f}%p** |",

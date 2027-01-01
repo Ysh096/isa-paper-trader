@@ -160,6 +160,15 @@ def format_daily_telegram_html(
         "",
     ]
 
+    new_dists = nav.get("new_distributions") or []
+    if new_dists:
+        lines.append(f"<b>💵 분배금 반영: +{int(sum(d['gross_amount'] for d in new_dists)):,}원</b>")
+        for d in new_dists:
+            lines.append(
+                f"• {escape(d['name'])} {d['quantity']:,}주 × {d['amount_per_unit']:,.0f}원 (분배락 {escape(d['ex_date'])})"
+            )
+        lines.append("")
+
     if executed_trades:
         lines.append(f"<b>⚡ 오늘 체결 ({len(executed_trades)}건)</b>")
         for tr in executed_trades:

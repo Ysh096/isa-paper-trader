@@ -34,6 +34,7 @@ def run_deterministic_backtest(
 
     all_syms = list(dict.fromkeys([e["ticker"] for e in etf_defs] + list(macro_defs.values())))
     closes = pd.DataFrame()
+    dividends = pd.DataFrame()
     for i in range(0, len(all_syms), 15):
         chunk = all_syms[i : i + 15]
         raw = yf.download(
@@ -42,12 +43,16 @@ def run_deterministic_backtest(
             end=(end_dt + timedelta(days=1)).isoformat(),
             progress=False,
             auto_adjust=False,
+            actions=True,
             threads=False,
         )
         sub = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]].rename(columns={"Close": chunk[0]})
         closes = pd.concat([closes, sub], axis=1)
+        div = raw["Dividends"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Dividends"]].rename(columns={"Dividends": chunk[0]})
+        dividends = pd.concat([dividends, div], axis=1)
 
     closes = closes.loc[:, ~closes.columns.duplicated()].sort_index().ffill()
+    dividends = dividends.loc[:, ~dividends.columns.duplicated()].reindex(closes.index).fillna(0.0)
     sim_start = pd.Timestamp(end_dt - timedelta(days=months * 30))
     krx_days = closes.index[(closes.index >= sim_start) & closes["360750.KS"].notna() & closes["161510.KS"].notna()]
     if len(krx_days) < 20:
@@ -94,6 +99,13 @@ def run_deterministic_backtest(
     for step_idx, dt in enumerate(krx_days):
         row = closes.loc[dt]
         prices = {t: float(row[t]) for t in etf_map if t in row.index and not math.isnan(float(row[t]))}
+
+        # 분배금: 전일까지 보유한 수량은 현금 입금, 벤치마크는 당일 종가로 재투자
+        if step_idx > 0:
+            for t, p in pos.items():
+                cash += p["qty"] * float(dividends.at[dt, t])
+            for t in bm_units:
+                bm_units[t] *= 1.0 + float(dividends.at[dt, t]) / prices[t]
 
         # 고점 갱신 및 NAV 산출
         for t, p in pos.items():

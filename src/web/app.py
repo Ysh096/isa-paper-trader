@@ -574,6 +574,7 @@ def api_summary() -> dict[str, Any]:
         "start_date": (state or {}).get("start_date") or acct_cfg.get("start_date"),
         "end_date": (state or {}).get("end_date") or acct_cfg.get("end_date"),
         "realized_pnl_total": _to_float(state["realized_pnl_total"]) if state else 0.0,
+        "distributions_total": _to_float(state.get("distributions_total")) if state else 0.0,
         "total_commission": _to_float(state["total_commission"]) if state else 0.0,
         "updated_at": state["updated_at"] if state else None,
         "isa_tax_free_limit_krw": acct_cfg.get("isa_tax_free_limit_krw"),

@@ -98,7 +98,8 @@ class PaperLedger:
 
         total_nav = cash + holdings_val
         unrealized_pnl = holdings_val - cost_basis
-        cumulative_net_profit = float(state["realized_pnl_total"]) + unrealized_pnl
+        distributions_total = float(state.get("distributions_total") or 0.0)
+        cumulative_net_profit = float(state["realized_pnl_total"]) + unrealized_pnl + distributions_total
         tax_free = float(self.acct_cfg["isa_tax_free_limit_krw"])
         tax_rate = float(self.acct_cfg["isa_excess_tax_rate"])
         est_tax = max(0.0, cumulative_net_profit - tax_free) * tax_rate
@@ -124,6 +125,7 @@ class PaperLedger:
             "after_tax_nav": round(after_tax_nav, 2),
             "estimated_isa_tax": round(est_tax, 2),
             "unrealized_pnl": round(unrealized_pnl, 2),
+            "distributions_total": round(distributions_total, 2),
             "peak_nav": round(peak_nav, 2),
             "mdd_pct": round(mdd_pct, 2),
             "cumulative_return_pct": round(cum_ret_pct, 2),
@@ -134,6 +136,132 @@ class PaperLedger:
             "defensive_weight": round(def_val / total_nav, 4) if total_nav > 0 else 0.0,
             "kr_sector_weight": round(kr_val / total_nav, 4) if total_nav > 0 else 0.0,
         }
+
+    def apply_distributions(self, distributions: list[dict[str, Any]], run_date: str) -> list[dict[str, Any]]:
+        """
+        분배금을 분배락일 기준으로 반영하고, 이번에 새로 반영된 내역을 반환한다.
+        - 계좌: 분배락일 전일까지 보유한 수량 × 주당 분배금을 현금 입금
+          (실제 지급은 며칠 뒤지만, 분배락으로 떨어진 가격과 같은 날 맞춰 NAV 왜곡을 막는다)
+        - 벤치마크: 분배락일 종가로 재투자 (총수익 기준)
+        - (ticker, ex_date)당 1회만 반영하며, 늦게 수집된 분배금은 이미 기록된 daily_nav도 소급 정정한다.
+        """
+        applied: list[dict[str, Any]] = []
+        now = utc_now()
+        with self.db.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            state = conn.execute("SELECT * FROM account_state WHERE id = 1").fetchone()
+            first_nav = conn.execute("SELECT MIN(nav_date) FROM daily_nav").fetchone()[0]
+            if state is None or first_nav is None:
+                return applied
+            bm_units = json.loads(state["benchmark_units_json"])
+
+            for d in sorted(distributions, key=lambda x: (x["ex_date"], x["ticker"])):
+                ticker, ex_date = d["ticker"], d["ex_date"]
+                if not first_nav < ex_date <= run_date:
+                    continue
+                if conn.execute(
+                    "SELECT 1 FROM distributions WHERE ticker = ? AND ex_date = ?", (ticker, ex_date)
+                ).fetchone():
+                    continue
+                qty = int(
+                    conn.execute(
+                        """
+                        SELECT COALESCE(SUM(CASE side WHEN 'BUY' THEN quantity ELSE -quantity END), 0)
+                        FROM trades WHERE ticker = ? AND trade_date < ?
+                        """,
+                        (ticker, ex_date),
+                    ).fetchone()[0]
+                )
+                per_unit, close = float(d["amount_per_unit"]), float(d["close_price"])
+                units_added = float(bm_units.get(ticker, 0.0)) * per_unit / close
+                if qty <= 0 and units_added <= 0:
+                    continue
+                gross = round(max(qty, 0) * per_unit, 2)
+                if units_added > 0:
+                    bm_units[ticker] = float(bm_units[ticker]) + units_added
+                row = {
+                    "ticker": ticker,
+                    "name": d["name"],
+                    "ex_date": ex_date,
+                    "amount_per_unit": per_unit,
+                    "close_price": close,
+                    "quantity": max(qty, 0),
+                    "gross_amount": gross,
+                    "benchmark_units_added": units_added,
+                }
+                conn.execute(
+                    """
+                    INSERT INTO distributions (
+                        ticker, name, ex_date, amount_per_unit, close_price,
+                        quantity, gross_amount, benchmark_units_added, created_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (*row.values(), now),
+                )
+                applied.append(row)
+
+            if not applied:
+                return applied
+            total = sum(r["gross_amount"] for r in applied)
+            peak = self._restate_nav_history(conn, applied, float(state["initial_capital"]))
+            conn.execute(
+                """
+                UPDATE account_state
+                SET cash = ROUND(cash + ?, 2), distributions_total = ROUND(distributions_total + ?, 2),
+                    benchmark_units_json = ?, peak_nav = MAX(peak_nav, ?), updated_at = ?
+                WHERE id = 1
+                """,
+                (total, total, json.dumps(bm_units), peak, now),
+            )
+        return applied
+
+    def _restate_nav_history(self, conn: Any, applied: list[dict[str, Any]], init_cap: float) -> float:
+        """새로 반영된 분배금의 분배락일 이후 daily_nav 행을 정정하고 전체 기간 고점 NAV를 반환."""
+        tax_free = float(self.acct_cfg["isa_tax_free_limit_krw"])
+        tax_rate = float(self.acct_cfg["isa_excess_tax_rate"])
+        first_ex = min(r["ex_date"] for r in applied)
+        peak = prev_nav = init_cap
+        for n in conn.execute("SELECT * FROM daily_nav ORDER BY nav_date").fetchall():
+            nav_date, old_nav, nav = n["nav_date"], float(n["total_nav"]), float(n["total_nav"])
+            if nav_date >= first_ex:
+                due = [r for r in applied if r["ex_date"] <= nav_date]
+                credit = sum(r["gross_amount"] for r in due)
+                nav = round(old_nav + credit, 2)
+                bm_nav = float(n["benchmark_nav"])
+                for r in due:
+                    if r["benchmark_units_added"] <= 0:
+                        continue
+                    snap = conn.execute(
+                        "SELECT close_price FROM market_snapshots WHERE run_date = ? AND symbol = ?",
+                        (nav_date, r["ticker"]),
+                    ).fetchone()
+                    price = float(snap["close_price"]) if snap and snap["close_price"] else r["close_price"]
+                    bm_nav += r["benchmark_units_added"] * price
+                tax = max(0.0, nav - init_cap - tax_free) * tax_rate
+                cum = round((nav - init_cap) / init_cap * 100.0, 2)
+                bm_ret = round((bm_nav - init_cap) / init_cap * 100.0, 2)
+                top = max(peak, nav)
+                conn.execute(
+                    """
+                    UPDATE daily_nav SET cash = ?, total_nav = ?, after_tax_nav = ?, estimated_isa_tax = ?,
+                        daily_return_pct = ?, cumulative_return_pct = ?, mdd_pct = ?,
+                        benchmark_nav = ?, benchmark_return_pct = ?, alpha_pct = ?,
+                        leveraged_weight = ?, defensive_weight = ?, kr_sector_weight = ?
+                    WHERE nav_date = ?
+                    """,
+                    (
+                        round(float(n["cash"]) + credit, 2), nav, round(nav - tax, 2), round(tax, 2),
+                        round((nav - prev_nav) / prev_nav * 100.0, 2), cum, round((nav - top) / top * 100.0, 2),
+                        round(bm_nav, 2), bm_ret, round(cum - bm_ret, 2),
+                        round(float(n["leveraged_weight"]) * old_nav / nav, 4),
+                        round((float(n["defensive_weight"]) * old_nav + credit) / nav, 4),
+                        round(float(n["kr_sector_weight"]) * old_nav / nav, 4),
+                        nav_date,
+                    ),
+                )
+            peak = max(peak, nav)
+            prev_nav = nav
+        return peak
 
     def execute_actions(
         self,
