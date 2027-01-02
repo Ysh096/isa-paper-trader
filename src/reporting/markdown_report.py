@@ -111,8 +111,9 @@ def write_daily_markdown_report(
     for f in facts:
         url = f.get("source_url") or ""
         src = f"[{f.get('source_name') or 'source'}]({url})" if url else (f.get("source_name") or "")
+        tier = f.get("fact_tier") or "hard_data"
         lines.append(
-            f"- `[#{f['id']}][{f['sector']}][{f['direction']}]` **{f['headline']}** — {f.get('causal_impact', '')} ({src})"
+            f"- `[#{f['id']}][{f['sector']}][{tier}][{f['direction']}]` **{f['headline']}** — {f.get('causal_impact', '')} ({src})"
         )
 
     if investor_signals:

@@ -49,7 +49,7 @@ DAILY_REPORTS_DIR = REPORTS_DIR / "daily"
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MAX_AVAILABLE_DATES = 180
 WEEKDAY_KO = "월화수목금토일"
-DEFAULT_DAILY_RUN_TIME_KST = "15:45"  # KRX 정규장 마감(15:30) 직후 일일 사이클
+DEFAULT_DAILY_RUN_TIME_KST = "15:05"  # KRX 정규장 마감(15:30) 및 LP 호가 마감(15:20) 전 일일 사이클
 MAX_TODAY_EVIDENCE = 3
 
 # 공개 응답에 노출해도 되는 runs 컬럼 (error_text·summary 등 내부 진단 정보 제외)
@@ -67,7 +67,7 @@ SAFE_RUN_FIELDS: tuple[str, ...] = (
 )
 SAFE_RUN_COLUMNS = ", ".join(SAFE_RUN_FIELDS)
 FACT_PUBLIC_COLUMNS = (
-    "id, run_date, sector, headline, metric_name, metric_value, direction, "
+    "id, run_date, sector, fact_tier, headline, metric_name, metric_value, direction, "
     "source_name, source_url, published_at"
 )
 
@@ -300,6 +300,7 @@ def _http_url(u: Any) -> str | None:
 def _public_fact(f: dict[str, Any]) -> dict[str, Any]:
     return {
         "id": f.get("id"),
+        "fact_tier": f.get("fact_tier") or "hard_data",
         "headline": f.get("headline"),
         "metric_name": f.get("metric_name"),
         "metric_value": f.get("metric_value"),

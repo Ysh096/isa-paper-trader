@@ -196,6 +196,7 @@ def validate_and_filter_actions(
     prices: dict[str, float],
     regime: RegimeAssessment,
     valid_fact_ids: set[int],
+    fact_tiers: dict[int, str] | None = None,
     lockdown_until: str | None = None,
     cooldown_tickers: set[str] | None = None,
     allow_initial_deploy: bool | None = None,
@@ -211,6 +212,8 @@ def validate_and_filter_actions(
     universe = universe or get_universe()
     risk_locks = risk_locks or get_risk_locks()
     hl = risk_locks["hard_locks"]
+    exclude_rhetoric = bool(hl.get("exclude_rhetoric_from_buy_evidence", True))
+    min_hard_ev = int(hl.get("min_hard_evidence_for_buy", 1))
     etfs = _etf_map(universe)
     comm_rate = float(universe["account"]["commission_rate"])
     slip_rate = float(universe["account"]["slippage_rate"])
@@ -273,6 +276,23 @@ def validate_and_filter_actions(
             if cur_qty <= 0:
                 rejected.append({"action": act.to_dict(), "reject_reason": "미보유 종목 매도 요청"})
                 continue
+            # 정치 구두 발언(political_rhetoric)만 근거로 한 AI 패닉 매도 차단 (긴급 리스크 청산 및 파킹 매도는 예외)
+            if (
+                exclude_rhetoric
+                and not is_emergency
+                and cat != "CASH_PARKING"
+                and fact_tiers is not None
+                and act.evidence_ids
+            ):
+                cited_valid = {int(i) for i in act.evidence_ids if int(i) in valid_fact_ids}
+                if cited_valid and all(fact_tiers.get(i, "hard_data") == "political_rhetoric" for i in cited_valid):
+                    rejected.append(
+                        {
+                            "action": act.to_dict(),
+                            "reject_reason": "정치 발언 노이즈 매도 차단: 구두 발언(political_rhetoric)만 근거로 매도 불가 (실측·발효 근거 필요)",
+                        }
+                    )
+                    continue
             if act.target_weight is not None:
                 target_val = max(0.0, float(act.target_weight) * cur_nav)
                 sell_val = max(0.0, cur_qty * price - target_val)
@@ -325,14 +345,34 @@ def validate_and_filter_actions(
             rejected.append({"action": act.to_dict(), "reject_reason": f"{regime.regime} 국면에서 인버스 ETF 매수 금지"})
             continue
 
-        # 3) Fact-First 근거 게이트 (방어자산 파킹은 예외, 위험자산 매수는 중복 제거 후 검증된 팩트 2개 + 확신도 0.62 이상 필수)
+        # 3) Fact-First 근거 게이트 (방어자산 파킹은 예외, 위험자산 매수는 중복 제거 후 검증된 팩트 2개 + 실측 hard_data 최소 1개 + 정치 구두 발언 제외 + 확신도 0.62 이상 필수)
         if not is_def:
             ev_ids = {int(i) for i in (act.evidence_ids or []) if int(i) in valid_fact_ids}
-            if len(ev_ids) < int(hl["min_evidence_count_for_buy"]):
+            min_ev = int(hl["min_evidence_count_for_buy"])
+            if fact_tiers is not None and exclude_rhetoric:
+                effective_ids = {i for i in ev_ids if fact_tiers.get(i, "hard_data") != "political_rhetoric"}
+                if len(effective_ids) < min_ev:
+                    reason_msg = (
+                        f"정치 발언 노이즈 차단: 구두 발언 제외 유효 팩트 {len(effective_ids)}개 < 최소 {min_ev}개"
+                        if len(ev_ids) >= min_ev
+                        else f"근거 부족(Fact-First 락): 검증된 팩트 {len(effective_ids)}개 < 최소 {min_ev}개"
+                    )
+                    rejected.append({"action": act.to_dict(), "reject_reason": reason_msg})
+                    continue
+                hard_ids = {i for i in effective_ids if fact_tiers.get(i, "hard_data") == "hard_data"}
+                if len(hard_ids) < min_hard_ev:
+                    rejected.append(
+                        {
+                            "action": act.to_dict(),
+                            "reject_reason": f"실측 근거 부족(Hard Data 락): 실측·업황 팩트 {len(hard_ids)}개 < 최소 {min_hard_ev}개",
+                        }
+                    )
+                    continue
+            elif len(ev_ids) < min_ev:
                 rejected.append(
                     {
                         "action": act.to_dict(),
-                        "reject_reason": f"근거 부족(Fact-First 락): 검증된 팩트 {len(ev_ids)}개 < 최소 {hl['min_evidence_count_for_buy']}개",
+                        "reject_reason": f"근거 부족(Fact-First 락): 검증된 팩트 {len(ev_ids)}개 < 최소 {min_ev}개",
                     }
                 )
                 continue

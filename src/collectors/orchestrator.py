@@ -90,6 +90,7 @@ def collect_all_market_context(
             f["source_name"],
             f["source_url"],
             f["published_at"],
+            f.get("fact_tier", "hard_data"),
             1,
             now,
         )
@@ -99,8 +100,8 @@ def collect_all_market_context(
         """
         INSERT INTO fundamental_facts (
             run_date, sector, headline, metric_name, metric_value, direction,
-            causal_impact, source_name, source_url, published_at, verified, created_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            causal_impact, source_name, source_url, published_at, fact_tier, verified, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         hard_fact_rows,
     )

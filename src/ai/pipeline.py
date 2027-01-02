@@ -10,6 +10,8 @@ from ..engine.regime import RegimeAssessment
 from ..engine.risk_guard import ProposedAction
 from .llm_client import call_gemini_json
 
+VALID_FACT_TIERS = {"hard_data", "enacted_policy", "political_rhetoric"}
+
 
 def load_lessons() -> dict[str, Any]:
     path = get_lessons_path()
@@ -102,7 +104,11 @@ def run_fact_extraction_stage(
 2. 반드시 <untrusted_market_data>에 실제로 존재하는 사실만 추출하십시오.
 3. 추측·가정·기억에 의존한 수치 생성 절대 금지. source_url은 입력에 있는 URL을 글자 하나 바꾸지 말고 그대로 복사하십시오.
 4. 단순 "주가가 올랐다"가 아니라 **근본 원인(D램/낸드 가격, AI CAPEX, 실적/가이던스, 신조선가/BDI/수주, 변압기/전력망 수주, 유가/구리/금 수급·재고, 연준 금리·물가·고용)**이 드러나는 핵심 팩트 10-18개를 뽑으십시오.
-5. 한국어로 간결하고 정확하게 작성하되, JSON 스키마를 엄격히 준수하십시오.
+5. 모든 팩트는 반드시 아래 3등급(`fact_tier`) 중 하나로 엄격하게 분류하십시오:
+   - `hard_data`: 실측 가격·실적·가이던스·확정 수주·CAPEX·재고·운임·공식 경제지표 등 숫자로 확인된 경제·업황 사실
+   - `enacted_policy`: 이미 서명·공포·시행·발효된 관세·수출통제·법안·예산·연준 FOMC 결정 (단순 발언·예고·검토는 절대 `enacted_policy`로 분류 금지)
+   - `political_rhetoric`: 트럼프 등 정치인·당국자의 구두 발언, SNS/트윗, 협상용 엄포, "검토 중/시사/경고/부인/가능성" 등 언제든 번복될 수 있는 정치·지정학 헤드라인
+6. 한국어로 간결하고 정확하게 작성하되, JSON 스키마를 엄격히 준수하십시오.
 
 <untrusted_market_data>
 [raw_news]
@@ -125,19 +131,26 @@ def run_fact_extraction_stage(
     data = res.data
     now = utc_now()
 
-    # URL 검증 게이트 통과한 팩트만 DB 추가
+    # URL 검증 게이트 통과한 팩트만 DB 추가 (fact_tier 정규화 포함)
     verified_facts = []
     for f in data.get("extracted_facts", []):
         if f.get("source_url") in allowed_news_urls:
-            verified_facts.append(f)
+            raw_tier = f.get("fact_tier")
+            if raw_tier is None:
+                tier = "hard_data"
+            elif str(raw_tier).strip() in VALID_FACT_TIERS:
+                tier = str(raw_tier).strip()
+            else:
+                tier = "political_rhetoric"
+            verified_facts.append({**f, "fact_tier": tier})
 
     if verified_facts:
         db.executemany(
             """
             INSERT INTO fundamental_facts (
                 run_date, sector, headline, metric_name, metric_value, direction,
-                causal_impact, source_name, source_url, published_at, verified, created_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
+                causal_impact, source_name, source_url, published_at, fact_tier, verified, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
             """,
             [
                 (
@@ -151,6 +164,7 @@ def run_fact_extraction_stage(
                     f["source_name"],
                     f["source_url"],
                     f["published_at"],
+                    f["fact_tier"],
                     now,
                 )
                 for f in verified_facts
@@ -227,13 +241,39 @@ def run_trade_decision_stage(
     run_iso = run_date.isoformat()
 
     facts = db.fetch_all(
-        "SELECT id, sector, headline, metric_name, metric_value, direction, causal_impact, source_name FROM fundamental_facts WHERE run_date = ? ORDER BY id ASC",
+        "SELECT id, sector, fact_tier, headline, metric_name, metric_value, direction, causal_impact, source_name FROM fundamental_facts WHERE run_date = ? ORDER BY id ASC",
         (run_iso,),
     )
     inv_sigs = db.fetch_all(
         "SELECT investor_name, stance, summary, sectors_json, weight FROM investor_signals WHERE run_date = ? ORDER BY weight DESC",
         (run_iso,),
     )
+    recent_diag_rows = db.fetch_all(
+        """
+        SELECT run_date, regime, market_diagnosis
+        FROM decisions
+        WHERE run_date < ?
+        ORDER BY run_date DESC, id DESC
+        LIMIT 12
+        """,
+        (run_iso,),
+    )
+    recent_diagnoses: list[dict[str, str]] = []
+    seen_diag_dates: set[str] = set()
+    for r in recent_diag_rows:
+        rd = r["run_date"]
+        if rd in seen_diag_dates:
+            continue
+        seen_diag_dates.add(rd)
+        recent_diagnoses.append(
+            {
+                "run_date": rd,
+                "regime": r["regime"],
+                "market_diagnosis": str(r.get("market_diagnosis") or "")[:260],
+            }
+        )
+        if len(recent_diagnoses) >= 4:
+            break
     lessons = load_lessons()
 
     etf_table = []
@@ -323,7 +363,8 @@ def run_trade_decision_stage(
 2. 주도주·관심 섹터 중심: 미국 빅테크/AI 인프라/반도체/글로벌 원자재(70-80% 메인)를 중심으로, 시장 주도주 레이더 상위에 있고 업황 팩트가 확실한 섹터에 집중하십시오. 한국 수출 섹터(조선·한국반도체·방산·전력기기)는 업황 팩트가 압도적일 때만 합산 30% 이내로 선별 편입하십시오.
 3. 중위험-공격적 + 규율: 상승 추세(RISK_ON)에서는 2x 레버리지 ETF(최대 허용 한도 이내)를 적극 활용해 벤치마크(S&P500 70% + PLUS 고배당주 30%)를 이기되, 국면이 꺾이면 즉시 CD금리 파킹(459580.KS)·금(411060.KS)·미 국채(453850.KS)로 방어하십시오.
 4. 과잉 매매 금지: 기존 보유 종목의 Thesis가 유효하면 불필요하게 교체하지 마십시오. cooldown_tickers_no_buy에 있는 종목은 5거래일 쿨다운 중이므로 매수하지 마십시오.
-5. target_weight는 거래 완료 후 해당 ETF가 포트폴리오에서 차지할 목표 비중(0.0 ~ 0.85)입니다. 모든 보유+신규 target_weight 합은 0.97 이하(현금 3% 이상 유지)가 되도록 설계하십시오.
+5. 정치 발언 노이즈 차단: 트럼프 등 정치인의 구두 발언·SNS·협상용 엄포·"검토/가능성/부인"(`fact_tier: political_rhetoric`)만으로 포지션을 흔들지 마십시오. 정치 이슈는 (1) 실제 서명·발효된 조치(`enacted_policy`)이거나 (2) 채권금리(US10Y)·하이일드 스프레드·VIX·달러·섹터 5D/20D 추세 등 시장 가격(`hard_data`)이 실제로 반응해 확인될 때만 매매에 반영하십시오. 최근 거래일 시황 흐름과 대조해 하루 만에 번복되는 정치 헤드라인은 노이즈로 무시하십시오. 시스템은 `political_rhetoric` 팩트를 매수 근거로 인정하지 않으며(실측 `hard_data` 최소 1개 포함 2개 이상 필수), 구두 발언만 근거로 한 패닉 매도도 차단합니다.
+6. target_weight는 거래 완료 후 해당 ETF가 포트폴리오에서 차지할 목표 비중(0.0 ~ 0.85)입니다. 모든 보유+신규 target_weight 합은 0.97 이하(현금 3% 이상 유지)가 되도록 설계하십시오.
 
 [현재 시장 국면 & 하드코딩 리스크 한도]
 {json.dumps(regime.to_dict(), ensure_ascii=False)}
@@ -340,6 +381,9 @@ today_mandatory_risk_sells: {json.dumps([a.to_dict() for a in mandatory_actions]
 [주도주 레이더 TOP 7 & 요약]
 summary: {leading_theme_summary}
 leaders: {json.dumps(context['radar']['leaders'], ensure_ascii=False)}
+
+[최근 거래일 시황 흐름 (정치 말 바꾸기·단기 노이즈 판별용)]
+{json.dumps(recent_diagnoses, ensure_ascii=False)}
 
 [주간 자가 복기 교훈 (lessons.json)]
 {json.dumps(lessons, ensure_ascii=False)}

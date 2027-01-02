@@ -87,6 +87,7 @@ CREATE TABLE IF NOT EXISTS fundamental_facts (
     source_name TEXT,
     source_url TEXT,
     published_at TEXT,
+    fact_tier TEXT NOT NULL DEFAULT 'hard_data', -- hard_data | enacted_policy | political_rhetoric
     verified INTEGER NOT NULL DEFAULT 1,
     created_at TEXT NOT NULL
 );
@@ -275,6 +276,9 @@ class Database:
                 conn.execute("ALTER TABLE account_state ADD COLUMN emergency_cut_active INTEGER NOT NULL DEFAULT 0")
             if cols and "distributions_total" not in cols:
                 conn.execute("ALTER TABLE account_state ADD COLUMN distributions_total REAL NOT NULL DEFAULT 0.0")
+            ff_cols = {r[1] for r in conn.execute("PRAGMA table_info(fundamental_facts)").fetchall()}
+            if ff_cols and "fact_tier" not in ff_cols:
+                conn.execute("ALTER TABLE fundamental_facts ADD COLUMN fact_tier TEXT NOT NULL DEFAULT 'hard_data'")
 
     def fetch_one(self, sql: str, params: tuple[Any, ...] = ()) -> dict[str, Any] | None:
         with self.connect() as conn:

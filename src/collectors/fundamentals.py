@@ -120,6 +120,7 @@ def fetch_fred_macro_facts() -> list[dict[str, Any]]:
                     "source_name": "Federal Reserve (FRED)",
                     "source_url": f"https://fred.stlouisfed.org/series/{sid}",
                     "published_at": last_d,
+                    "fact_tier": "hard_data",
                     "verified": 1,
                 }
             )
@@ -185,6 +186,7 @@ def build_hard_market_facts(macro_snapshots: dict[str, dict[str, Any]]) -> list[
                 "source_name": "Yahoo Finance",
                 "source_url": f"https://finance.yahoo.com/quote/{quote_plus(sym)}",
                 "published_at": snap.get("data_date") or datetime.now(timezone.utc).date().isoformat(),
+                "fact_tier": "hard_data",
                 "verified": 1,
             }
         )

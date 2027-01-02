@@ -12,6 +12,8 @@ hard_locks:
   min_trade_amount_krw: 500000           # 50만 원 미만 자잘한 매매 차단 (과잉 매매 방지)
   max_daily_turnover_ratio: 0.45         # 하루 최대 회전율 45% (긴급 손절·서킷브레이커 제외)
   min_evidence_count_for_buy: 2          # 신규 매수 시 확인된 팩트(URL+수치) 최소 2개 필수
+  min_hard_evidence_for_buy: 1           # 신규 매수 시 실측·업황(hard_data) 팩트 최소 1개 필수
+  exclude_rhetoric_from_buy_evidence: true  # 정치인 구두 발언(political_rhetoric)은 매수 근거 카운트 제외 및 단독 매도 차단
   min_confidence_for_buy: 0.62           # AI 확신도 0.62 미만이면 신규 매수 거부
 
 stop_loss:

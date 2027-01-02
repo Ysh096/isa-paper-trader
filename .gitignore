@@ -12,3 +12,4 @@ reports/daily/
 reports/weekly/
 .DS_Store
 data/backups/
+data/.run.lock

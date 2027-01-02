@@ -42,8 +42,24 @@ def _pct_change(series: pd.Series, lookback: int) -> float | None:
     return round((cur - prev) / prev * 100.0, 2)
 
 
+def _parse_number(val: Any) -> float | None:
+    if val is None or isinstance(val, bool):
+        return None
+    if isinstance(val, (int, float)):
+        f = float(val)
+        return f if math.isfinite(f) else None
+    s = str(val).strip().replace(",", "").replace("%", "")
+    if not s:
+        return None
+    try:
+        f = float(s)
+        return f if math.isfinite(f) else None
+    except ValueError:
+        return None
+
+
 def _naver_krx_price_fallback(code: str) -> float | None:
-    """Yahoo Finance가 일시 실패할 때 네이버 금융에서 KRX ETF 현재가 폴백."""
+    """Yahoo Finance/폴링 API가 일시 실패할 때 네이버 금융 HTML에서 KRX ETF 현재가 폴백."""
     try:
         url = f"https://finance.naver.com/item/main.naver?code={code}"
         resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=8)
@@ -55,6 +71,158 @@ def _naver_krx_price_fallback(code: str) -> float | None:
     except Exception:
         return None
     return None
+
+
+def fetch_naver_realtime_quotes(codes: list[str], timeout: int = 8) -> dict[str, dict[str, Any]]:
+    """
+    네이버 금융 국내 실시간 폴링 API로 KRX ETF 무지연 현재가·거래량·체결시각을 단일 배치 조회한다.
+    장중(09:00-15:30 KST)에도 15-20분 지연 없는 실시간가를 반환하며, 장 마감 후에는 당일 확정 종가를 반환한다.
+    """
+    uniq_codes = [c.strip() for c in dict.fromkeys(codes) if c and c.strip()]
+    if not uniq_codes:
+        return {}
+    quotes: dict[str, dict[str, Any]] = {}
+    url = f"https://polling.finance.naver.com/api/realtime/domestic/stock/{','.join(uniq_codes)}"
+    try:
+        resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
+        if resp.status_code == 200:
+            payload = resp.json()
+            for item in payload.get("datas") or []:
+                if not isinstance(item, dict):
+                    continue
+                code = str(item.get("itemCode") or item.get("symbolCode") or "").strip()
+                price = _parse_number(item.get("closePriceRaw") or item.get("closePrice"))
+                if not code or price is None or price <= 0:
+                    continue
+                traded_at = str(item.get("localTradedAt") or "").strip() or None
+                data_date = traded_at[:10] if traded_at and re.match(r"^\d{4}-\d{2}-\d{2}", traded_at) else None
+                quotes[code] = {
+                    "code": code,
+                    "price": round(price, 4),
+                    "open": _parse_number(item.get("openPriceRaw") or item.get("openPrice")),
+                    "high": _parse_number(item.get("highPriceRaw") or item.get("highPrice")),
+                    "low": _parse_number(item.get("lowPriceRaw") or item.get("lowPrice")),
+                    "volume": _parse_number(
+                        item.get("accumulatedTradingVolumeRaw") or item.get("accumulatedTradingVolume")
+                    ),
+                    "change_1d_pct": _parse_number(item.get("fluctuationsRatioRaw") or item.get("fluctuationsRatio")),
+                    "market_status": str(item.get("marketStatus") or "").strip().upper() or "UNKNOWN",
+                    "traded_at": traded_at,
+                    "data_date": data_date,
+                }
+    except Exception:
+        pass
+    return quotes
+
+
+def _merge_realtime_quote(df: pd.DataFrame | None, quote: dict[str, Any] | None) -> pd.DataFrame:
+    """
+    yfinance 과거 일봉 DataFrame에 네이버 무지연 실시간 시세를 병합한다.
+    - quote 날짜가 마지막 일봉보다 최신이면 당일 행을 추가
+    - quote 날짜가 마지막 일봉과 같으면 지연된 yfinance 장중가를 무지연 네이버가로 덮어씀
+    - quote 날짜가 과거이면 기존 일봉을 유지
+    """
+    if not quote or not quote.get("price") or float(quote["price"]) <= 0:
+        return df.copy() if df is not None else pd.DataFrame()
+
+    price = float(quote["price"])
+    q_date_str = quote.get("data_date")
+
+    if df is None or df.empty or "Close" not in df.columns:
+        idx_dt = pd.Timestamp(q_date_str) if q_date_str else pd.Timestamp.today().normalize()
+        row: dict[str, Any] = {"Close": price}
+        if quote.get("volume") is not None:
+            row["Volume"] = float(quote["volume"])
+        for col, qk in (("Open", "open"), ("High", "high"), ("Low", "low")):
+            if quote.get(qk) is not None and float(quote[qk]) > 0:
+                row[col] = float(quote[qk])
+        return pd.DataFrame([row], index=pd.DatetimeIndex([idx_dt]))
+
+    out = df.copy()
+    if not q_date_str:
+        return out
+    try:
+        q_date = date.fromisoformat(q_date_str)
+    except ValueError:
+        return out
+
+    last_ts = out.index[-1]
+    last_date = last_ts.date()
+    if q_date < last_date:
+        return out
+
+    if q_date == last_date:
+        out.loc[last_ts, "Close"] = price
+        if quote.get("volume") is not None and float(quote["volume"]) > 0 and "Volume" in out.columns:
+            out.loc[last_ts, "Volume"] = float(quote["volume"])
+        for col, qk in (("Open", "open"), ("High", "high"), ("Low", "low")):
+            if quote.get(qk) is not None and float(quote[qk]) > 0 and col in out.columns:
+                out.loc[last_ts, col] = float(quote[qk])
+        return out
+
+    # q_date > last_date: 당일 실시간 행 추가
+    row_data: dict[str, Any] = {col: np.nan for col in out.columns}
+    row_data["Close"] = price
+    if "Volume" in out.columns and quote.get("volume") is not None:
+        row_data["Volume"] = float(quote["volume"])
+    if "Dividends" in out.columns:
+        row_data["Dividends"] = 0.0
+    for col, qk in (("Open", "open"), ("High", "high"), ("Low", "low")):
+        if col in out.columns and quote.get(qk) is not None and float(quote[qk]) > 0:
+            row_data[col] = float(quote[qk])
+
+    tz = getattr(out.index, "tz", None)
+    new_ts = pd.Timestamp(q_date, tz=tz) if tz is not None else pd.Timestamp(q_date)
+    new_df = pd.DataFrame([row_data], index=pd.DatetimeIndex([new_ts]))
+    return pd.concat([out, new_df])
+
+
+def refresh_live_execution_prices(
+    base_prices: dict[str, float],
+    universe: dict[str, Any] | None = None,
+) -> tuple[dict[str, float], dict[str, Any]]:
+    """
+    AI 판단 완료 직후 실제 가상 체결 직전에 네이버 실시간 KRX ETF 시세를 재조회한다.
+    판단 시점(15:05)과 체결 시점(15:08-15:10)을 분리해 미래참조 편향을 제거하고,
+    부분 실패 시에는 base_prices를 안전 유지한다.
+    """
+    universe = universe or get_universe()
+    etf_defs = universe["etfs"]
+    codes = [e["code"] for e in etf_defs]
+    quotes = fetch_naver_realtime_quotes(codes)
+
+    refreshed = dict(base_prices)
+    updated = 0
+    max_drift_pct = 0.0
+    traded_at: str | None = None
+    market_status = "UNKNOWN"
+
+    for e in etf_defs:
+        q = quotes.get(e["code"])
+        if not q or not q.get("price") or float(q["price"]) <= 0:
+            continue
+        new_p = float(q["price"])
+        old_p = base_prices.get(e["ticker"])
+        if old_p is not None and old_p > 0:
+            drift = abs((new_p - old_p) / old_p) * 100.0
+            if drift > max_drift_pct:
+                max_drift_pct = drift
+        refreshed[e["ticker"]] = new_p
+        updated += 1
+        if q.get("traded_at") and (traded_at is None or str(q["traded_at"]) > traded_at):
+            traded_at = str(q["traded_at"])
+        if q.get("market_status") and q["market_status"] != "UNKNOWN":
+            market_status = str(q["market_status"])
+
+    meta = {
+        "refreshed_count": updated,
+        "total_etfs": len(etf_defs),
+        "max_drift_pct": round(max_drift_pct, 3),
+        "market_status": market_status,
+        "traded_at": traded_at,
+        "skipped": False,
+    }
+    return refreshed, meta
 
 
 def _extract_ohlcv_for_symbol(raw: pd.DataFrame, symbol: str, multi: bool) -> pd.DataFrame:
@@ -205,17 +373,32 @@ def collect_market_prices(
 
     spx_20d = macro_snapshots.get("SP500", {}).get("change_20d_pct")
 
+    # 실시간 모드(as_of=None)에서는 네이버 무지연 실시간 KRX ETF 시세를 우선 배치 조회해
+    # 장중(예: 15:05 KST) yfinance 지연/누락 없이 정확한 당일 가격·지표를 산출한다.
+    is_live = as_of is None
+    rt_quotes = fetch_naver_realtime_quotes([e["code"] for e in etf_defs]) if is_live else {}
+
     # ETF 스냅샷 & 분배금
     distributions: list[dict[str, Any]] = []
     for e in etf_defs:
         ticker = e["ticker"]
-        df = frames.get(ticker)
-        if df is not None:
-            dists, dist_errs = _extract_distributions(df, ticker, e["name"])
+        raw_df = frames.get(ticker)
+        if raw_df is not None:
+            dists, dist_errs = _extract_distributions(raw_df, ticker, e["name"])
             distributions.extend(dists)
             errors.extend(dist_errs)
-        snap = _summarize_series(df, ticker, e["name"], "etf") if df is not None else None
-        if snap is None and as_of is None:
+
+        rt_q = rt_quotes.get(e["code"])
+        merged_df = _merge_realtime_quote(raw_df, rt_q) if (is_live and rt_q) else raw_df
+        snap = _summarize_series(merged_df, ticker, e["name"], "etf") if merged_df is not None else None
+        if snap is not None and rt_q:
+            if snap.get("change_1d_pct") is None and rt_q.get("change_1d_pct") is not None:
+                snap["change_1d_pct"] = rt_q["change_1d_pct"]
+            snap["price_source"] = "naver_realtime"
+            snap["market_status"] = rt_q.get("market_status")
+            snap["traded_at"] = rt_q.get("traded_at")
+
+        if snap is None and is_live:
             fb_price = _naver_krx_price_fallback(e["code"])
             if fb_price is not None:
                 snap = {
@@ -233,6 +416,7 @@ def collect_market_prices(
                     "volume_ratio_20d": None,
                     "rs_vs_spx_20d": None,
                     "data_date": date.today().isoformat(),
+                    "price_source": "naver_html_fallback",
                 }
         if snap:
             if spx_20d is not None and snap.get("change_20d_pct") is not None:
@@ -252,5 +436,7 @@ def collect_market_prices(
         "macros": macro_snapshots,
         "prices": prices,
         "distributions": distributions,
+        "is_live": is_live,
+        "realtime_quotes_count": len(rt_quotes),
         "errors": errors,
     }

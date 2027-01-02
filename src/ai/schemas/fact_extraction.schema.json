@@ -11,7 +11,7 @@
       "description": "제공된 원본 뉴스에서 확인된 팩트만 추출 (추측 금지, 반드시 원본 source_url과 일치해야 함)",
       "items": {
         "type": "object",
-        "required": ["sector", "headline", "metric_name", "metric_value", "direction", "causal_impact", "source_name", "source_url", "published_at"],
+        "required": ["sector", "headline", "metric_name", "metric_value", "direction", "fact_tier", "causal_impact", "source_name", "source_url", "published_at"],
         "properties": {
           "sector": {
             "type": "string",
@@ -21,6 +21,11 @@
           "metric_name": { "type": "string" },
           "metric_value": { "type": "string" },
           "direction": { "type": "string", "enum": ["bullish", "bearish", "neutral"] },
+          "fact_tier": {
+            "type": "string",
+            "enum": ["hard_data", "enacted_policy", "political_rhetoric"],
+            "description": "hard_data(실측 가격·실적·수주·재고·공식 지표) | enacted_policy(서명·발효된 관세·법안·규제·FOMC 결정) | political_rhetoric(정치인 구두 발언·SNS·협상용 엄포·검토/가능성/부인)"
+          },
           "causal_impact": { "type": "string" },
           "source_name": { "type": "string" },
           "source_url": { "type": "string" },

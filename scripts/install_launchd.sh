@@ -29,7 +29,7 @@ if [[ "${1:-install}" == "uninstall" ]]; then
   exit 0
 fi
 
-# 1) 매일 평일(월-금) 15:45 KST 자동 실행 (KRX 15:30 공식 종가 + 미국 직전장 마감 모두 확정 후 실행 → 가격 왜곡/미리보기 편향 0)
+# 1) 매일 평일(월-금) 15:05 KST 자동 실행 (KRX 정규장 마감 전 · LP 호가 마감 15:20 전 실시간 시세 기반 판단·체결)
 cat >"$DAILY_PLIST" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -46,11 +46,11 @@ cat >"$DAILY_PLIST" <<EOF
   <string>${PROJECT_DIR}</string>
   <key>StartCalendarInterval</key>
   <array>
-    <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>45</integer></dict>
-    <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>45</integer></dict>
-    <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>45</integer></dict>
-    <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>45</integer></dict>
-    <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>45</integer></dict>
+    <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>5</integer></dict>
+    <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>5</integer></dict>
+    <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>5</integer></dict>
+    <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>5</integer></dict>
+    <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>15</integer><key>Minute</key><integer>5</integer></dict>
   </array>
   <key>StandardOutPath</key>
   <string>${PROJECT_DIR}/logs/launchd-daily.out.log</string>
@@ -128,6 +128,6 @@ for p in "$DAILY_PLIST" "$WEEKLY_PLIST" "$DASH_PLIST"; do
 done
 
 echo "Installed & started LaunchAgents:"
-echo "  - Daily (Mon-Fri 15:45 KST): $DAILY_PLIST"
+echo "  - Daily (Mon-Fri 15:05 KST): $DAILY_PLIST"
 echo "  - Weekly Audit (Sun 21:00 KST): $WEEKLY_PLIST"
 echo "  - Dashboard (http://127.0.0.1:8765): $DASH_PLIST"

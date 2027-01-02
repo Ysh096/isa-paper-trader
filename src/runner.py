@@ -11,6 +11,7 @@ from .ai.llm_client import sanitize_secret_text
 from .ai.pipeline import run_fact_extraction_stage, run_trade_decision_stage
 from .ai.weekly_audit import run_weekly_self_audit
 from .calendar_krx import is_krx_trading_day, today_kst
+from .collectors.market_prices import refresh_live_execution_prices
 from .collectors.orchestrator import collect_all_market_context
 from .config import get_universe
 from .db import Database, utc_now
@@ -222,12 +223,64 @@ def execute_daily_cycle(
             all_errors.extend(dec_errs)
             llm_provider = dec_provider if dec_provider != "failed" else fact_provider
 
+            # 6-1) 체결 직전 실시간 시세 재조회 (15:05 판단 → 15:08-15:10 실측가 체결, 미래참조 편향 제거)
+            exec_prices = dict(prices)
+            price_refresh_meta: dict[str, Any] = {"refreshed_count": 0, "skipped": True}
+            if can_execute_trades and as_of is None and bool(context["market"].get("is_live")):
+                exec_prices, price_refresh_meta = refresh_live_execution_prices(prices, universe=universe)
+                if price_refresh_meta.get("refreshed_count", 0) > 0:
+                    exec_metrics = ledger.compute_portfolio_metrics(state, positions, exec_prices)
+                    if exec_metrics["mdd_pct"] != pre_metrics["mdd_pct"]:
+                        regime = classify_regime(
+                            run_date=run_date,
+                            macro_snapshots=context["market"]["macros"],
+                            mdd_pct=exec_metrics["mdd_pct"],
+                            universe=universe,
+                        )
+                        db.execute(
+                            """
+                            UPDATE regime_history
+                            SET regime = ?, max_leveraged_weight = ?, max_equity_weight = ?,
+                                allow_inverse = ?, rationale = ?
+                            WHERE run_date = ?
+                            """,
+                            (
+                                regime.regime,
+                                regime.max_leveraged_weight,
+                                regime.max_equity_weight,
+                                1 if regime.allow_inverse else 0,
+                                regime.rationale,
+                                run_iso,
+                            ),
+                        )
+                    mandatory_actions, new_lockdown_exec, next_emg_active = generate_mandatory_risk_actions(
+                        run_date=run_date,
+                        positions=positions,
+                        prices=exec_prices,
+                        total_nav=exec_metrics["total_nav"],
+                        mdd_pct=exec_metrics["mdd_pct"],
+                        regime=regime,
+                        existing_lockdown_until=state.get("lockdown_until"),
+                        emergency_cut_active=bool(state.get("emergency_cut_active") or 0),
+                        universe=universe,
+                    )
+                    eff_lockdown = new_lockdown_exec or state.get("lockdown_until")
+                    db.executemany(
+                        "UPDATE market_snapshots SET close_price = ? WHERE run_date = ? AND symbol = ?",
+                        [
+                            (exec_prices[e["ticker"]], run_iso, e["ticker"])
+                            for e in universe["etfs"]
+                            if e["ticker"] in exec_prices
+                        ],
+                    )
+
             # 7) 하드 리스크 락 필터링
             valid_facts = db.fetch_all(
                 "SELECT * FROM fundamental_facts WHERE run_date = ? AND verified = 1 ORDER BY id ASC",
                 (run_iso,),
             )
             valid_fact_ids = {int(f["id"]) for f in valid_facts}
+            fact_tiers = {int(f["id"]): str(f.get("fact_tier") or "hard_data") for f in valid_facts}
 
             mandatory_sell_tickers = {a.ticker for a in mandatory_actions}
             combined = list(mandatory_actions) + [
@@ -242,9 +295,10 @@ def execute_daily_cycle(
                 proposed=combined,
                 cash=float(state["cash"]),
                 positions=positions,
-                prices=prices,
+                prices=exec_prices,
                 regime=regime,
                 valid_fact_ids=valid_fact_ids,
+                fact_tiers=fact_tiers,
                 lockdown_until=eff_lockdown,
                 cooldown_tickers=cooldown_tickers,
                 allow_initial_deploy=is_day1_initial,
@@ -258,7 +312,7 @@ def execute_daily_cycle(
                     run_id=run_id,
                     trade_date=run_iso,
                     approved_actions=approved_actions,
-                    prices=prices,
+                    prices=exec_prices,
                     lockdown_until=eff_lockdown,
                     emergency_cut_active=next_emg_active,
                 )
@@ -297,7 +351,7 @@ def execute_daily_cycle(
             )
 
             # 9) 일일 시가평가(NAV) 기록
-            nav = ledger.mark_to_market_and_record_nav(run_iso, prices, regime.regime)
+            nav = ledger.mark_to_market_and_record_nav(run_iso, exec_prices, regime.regime)
             nav["new_distributions"] = [d for d in new_distributions if d["gross_amount"] > 0]
             final_positions = ledger.get_positions()
             investor_signals = db.fetch_all(
@@ -319,7 +373,7 @@ def execute_daily_cycle(
                     executed_trades=executed_trades,
                     rejected_actions=rejected_actions,
                     positions=final_positions,
-                    prices=prices,
+                    prices=exec_prices,
                     facts=valid_facts,
                     investor_signals=investor_signals,
                     leaders=context["radar"]["leaders"],
@@ -349,7 +403,7 @@ def execute_daily_cycle(
                         executed_trades=executed_trades,
                         rejected_actions=rejected_actions,
                         positions=final_positions,
-                        prices=prices,
+                        prices=exec_prices,
                         market_diagnosis=decision_data.get("market_diagnosis", ""),
                         leaders=context["radar"]["leaders"],
                         llm_provider=llm_provider,
@@ -395,6 +449,7 @@ def execute_daily_cycle(
                 "facts_count": len(valid_facts),
                 "investor_signals_count": len(investor_signals),
                 "report_path": report_path_str,
+                "price_refresh": price_refresh_meta,
                 "pages": {"ok": pages_ok, "message": sanitize_secret_text(pages_msg)},
                 "telegram": {"ok": tg_ok, "message": sanitize_secret_text(tg_msg)},
                 "errors": safe_errors,
